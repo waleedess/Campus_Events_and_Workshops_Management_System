@@ -8,6 +8,9 @@
 <div class="container py-5">
     <p class="mb-3"><a asp-page="/Events/Index">All events</a></p>
 
+    <partial name="_StatusMessage" model="Model.StatusMessage" />
+    <partial name="_ErrorMessage" model="Model.ErrorMessage" />
+
     @if (Model.State == RegistrationState.Cancelled)
     {
         <div class="alert alert-danger" role="alert">This event was cancelled.</div>
@@ -45,7 +48,23 @@
                     <dd class="mb-0">@item.AvailableSeats of @item.Capacity left</dd>
                 </dl>
 
-                @if (Model.State != RegistrationState.Open)
+                @if (Model.IsRegistered)
+                {
+                    <p class="fw-semibold mb-0">
+                        @(Model.State switch
+                        {
+                            RegistrationState.Cancelled => "You were registered for this event.",
+                            RegistrationState.Finished => "You were registered. This event has finished.",
+                            _ => "You are registered."
+                        })
+                    </p>
+                    @if (Model.CanCancel)
+                    {
+                        <p class="small text-secondary mt-1 mb-3">You can cancel until registration closes.</p>
+                        <partial name="_CancelRegistration" model="new CancelRegistrationModel(item.Id, item.Title)" />
+                    }
+                }
+                else if (Model.State != RegistrationState.Open)
                 {
                     <p class="fw-semibold mb-0">
                         @(Model.State switch
@@ -65,9 +84,9 @@
                 }
                 else if (User.IsInRole(Roles.Student))
                 {
-                    @* Phase 6 turns this into a working form. *@
-                    <button type="button" class="btn btn-primary w-100" disabled>Register</button>
-                    <p class="small text-secondary mt-2 mb-0">Registration is built in phase 6.</p>
+                    <form method="post" asp-page-handler="Register">
+                        <button type="submit" class="btn btn-primary w-100">Register</button>
+                    </form>
                 }
                 else
                 {

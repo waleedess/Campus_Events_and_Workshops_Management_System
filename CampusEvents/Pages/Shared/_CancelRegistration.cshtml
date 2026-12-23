@@ -1,0 +1,20 @@
+@model CancelRegistrationModel
+@* A button that asks for confirmation, then posts to My registrations. *@
+<button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#cancel-@Model.EventId"
+        aria-label="Cancel registration for @Model.Title">Cancel registration</button>
+
+<div class="modal fade text-start" id="cancel-@Model.EventId" tabindex="-1" aria-labelledby="cancel-title-@Model.EventId" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body p-4">
+                <h2 class="h5" id="cancel-title-@Model.EventId">Give up your seat?</h2>
+                <p class="mb-4">You will lose your place at "@Model.Title". You can register again only if a seat is still free.</p>
+                <form method="post" asp-page="/Student/MyRegistrations" asp-page-handler="Cancel" class="d-flex flex-wrap gap-2">
+                    <input type="hidden" name="eventId" value="@Model.EventId" />
+                    <button type="submit" class="btn btn-danger">Cancel registration</button>
+                    <button type="button" class="btn btn-link" data-bs-dismiss="modal">Keep my seat</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

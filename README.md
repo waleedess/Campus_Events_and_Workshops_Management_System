@@ -64,6 +64,18 @@ Then open https://localhost:7154. The first time, run `dotnet dev-certs https --
 
 To see the applied migrations and the number of rows in each table, open **Database check** in the footer. The link and page work only in the Development environment.
 
+## Tests
+
+The tests need the same SQL Server as the website. They create a separate database called `CampusEvents_Tests` and delete it at the end, so the website's data is never touched.
+
+In Visual Studio, open **Test > Test Explorer** and choose **Run All**. From the command line:
+
+```
+dotnet test
+```
+
+The most important test sends 20 students to an event with one seat at the same moment and checks that exactly one gets it.
+
 ## Folder structure
 
 ```
@@ -81,8 +93,9 @@ CampusEvents/
     Events/       Event catalogue and details
     Organizer/    Create, edit, publish and cancel events
     Shared/       Layout and partial views
-    Student/      Registrations
-  Services/       Event queries and changes, access rules, campus clock, date and seat texts
+    Student/      Current and past registrations
+  Services/       Event queries and changes, registration, access rules, campus clock, date and seat texts
   wwwroot/        CSS, JavaScript, Bootstrap
   Program.cs      Services and request pipeline
+CampusEvents.Tests/  Registration tests on a real SQL Server
 ```

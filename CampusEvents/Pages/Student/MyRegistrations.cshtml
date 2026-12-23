@@ -5,6 +5,99 @@
 }
 
 <div class="container py-5">
-    <h1 class="h2">My registrations</h1>
-    <p class="text-secondary">This page is built in phase 6.</p>
+    <h1 class="h2 mb-4">My registrations</h1>
+
+    <partial name="_StatusMessage" model="Model.StatusMessage" />
+    <partial name="_ErrorMessage" model="Model.ErrorMessage" />
+
+    <h2 class="h4 mb-3">Coming up</h2>
+    @if (Model.Current.Count == 0)
+    {
+        <div class="ticket-empty">
+            <p class="fw-semibold mb-1">You have no upcoming events</p>
+            <p class="mb-0"><a asp-page="/Events/Index">Find an event to join</a></p>
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-lg-2 g-3">
+            @foreach (var item in Model.Current)
+            {
+                var cancelled = item.EventStatus == EventStatus.Cancelled;
+                <div class="col">
+                    <article class="ticket @(cancelled ? "ticket-muted" : "")">
+                        <p class="ticket-date">
+                            <span class="ticket-day">@item.StartDate.Day</span>
+                            <span>@item.StartDate.ToString("MMM")</span>
+                        </p>
+                        <div class="ticket-body">
+                            <h3 class="h5 mb-2"><a asp-page="/Events/Details" asp-route-id="@item.EventId">@item.Title</a></h3>
+                            <p class="mb-2">@item.StartDate.ToString("dddd"), @EventText.Times(item.StartDate, item.EndDate)<br />@item.Venue</p>
+                            @if (cancelled)
+                            {
+                                <p class="mb-0 fw-semibold text-danger">The organizer cancelled this event</p>
+                            }
+                            else if (item.CanCancel(Model.Now))
+                            {
+                                <partial name="_CancelRegistration" model="new CancelRegistrationModel(item.EventId, item.Title)" />
+                            }
+                            else
+                            {
+                                <p class="mb-0 small text-secondary">Registration has closed, so it can no longer be cancelled.</p>
+                            }
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    }
+
+    <h2 class="h4 mt-5 mb-3">Past and cancelled</h2>
+    @if (Model.History.Items.Count == 0)
+    {
+        <p class="text-secondary">Nothing here yet.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">Event</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.History.Items)
+                    {
+                        <tr>
+                            <td>
+                                @if (item.EventStatus == EventStatus.Draft)
+                                {
+                                    @item.Title
+                                }
+                                else
+                                {
+                                    <a asp-page="/Events/Details" asp-route-id="@item.EventId">@item.Title</a>
+                                }
+                            </td>
+                            <td>@item.StartDate.ToString("d MMM yyyy")</td>
+                            <td>
+                                @(item switch
+                                {
+                                    { Status: RegistrationStatus.Cancelled } => "You cancelled",
+                                    { EventStatus: EventStatus.Cancelled } => "Event cancelled",
+                                    { Attendance: AttendanceStatus.Attended } => "Attended",
+                                    { Attendance: AttendanceStatus.Absent } => "Absent",
+                                    _ => "Attendance not recorded yet"
+                                })
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <partial name="_Pagination" model="Model.Pagination" />
+    }
 </div>
