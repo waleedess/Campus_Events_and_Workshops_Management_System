@@ -1,0 +1,76 @@
+@page "{id:int}"
+@model CampusEvents.Pages.Organizer.Events.EditModel
+@{
+    ViewData["Title"] = $"Edit {Model.Current.Title}";
+    var isDraft = Model.Current.Status == EventStatus.Draft;
+}
+
+<div class="container py-5">
+    <div class="form-wide">
+        <p class="mb-3"><a asp-page="Index">Manage events</a></p>
+        <h1 class="h2 mb-2">Edit event</h1>
+        <p class="mb-4">
+            <partial name="_StatusBadge" model="Model.Current" />
+            <span class="ms-2">@Model.Current.ConfirmedCount of @Model.Current.Capacity seats taken</span>
+        </p>
+
+        <form method="post">
+            <partial name="_EventForm" for="Input" />
+            @if (isDraft)
+            {
+                <button type="submit" class="btn btn-primary" asp-page-handler="Publish">Save and publish</button>
+                <button type="submit" class="btn btn-outline-primary" asp-page-handler="">Save draft</button>
+            }
+            else
+            {
+                <button type="submit" class="btn btn-primary" asp-page-handler="">Save changes</button>
+            }
+            <a class="btn btn-link" asp-page="Index">Discard changes</a>
+        </form>
+
+        @if (!isDraft)
+        {
+            <section class="mt-5 pt-4 border-top">
+                @if (Model.Current.ConfirmedCount == 0)
+                {
+                    <h2 class="h5">Unpublish</h2>
+                    <p class="text-secondary">Turns the event back into a draft that students cannot see.</p>
+                    <form method="post" asp-page-handler="Unpublish" class="mb-4">
+                        <button type="submit" class="btn btn-outline-primary">Unpublish event</button>
+                    </form>
+                }
+
+                <h2 class="h5">Cancel</h2>
+                <p class="text-secondary">Students can no longer register, and the event is shown as cancelled. This cannot be undone.</p>
+                <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#cancel-dialog">Cancel event</button>
+            </section>
+
+            <div class="modal fade" id="cancel-dialog" tabindex="-1" aria-labelledby="cancel-title" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-body p-4">
+                            <h2 class="h5" id="cancel-title">Cancel "@Model.Current.Title"?</h2>
+                            <p class="mb-4">
+                                @(Model.Current.ConfirmedCount switch
+                                {
+                                    0 => "Nobody is registered yet.",
+                                    1 => "1 student is registered.",
+                                    var count => $"{count} students are registered."
+                                })
+                                This cannot be undone.
+                            </p>
+                            <form method="post" asp-page-handler="Cancel" class="d-flex flex-wrap gap-2">
+                                <button type="submit" class="btn btn-danger">Cancel event</button>
+                                <button type="button" class="btn btn-link" data-bs-dismiss="modal">Keep event</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

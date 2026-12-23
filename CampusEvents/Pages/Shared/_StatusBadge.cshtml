@@ -1,0 +1,12 @@
+@model ManagedEvent
+@inject CampusClock Clock
+@{
+    var (text, style) = Model.Status switch
+    {
+        EventStatus.Draft => ("Draft", "text-bg-warning"),
+        EventStatus.Cancelled => ("Cancelled", "text-bg-danger"),
+        _ when Model.IsFinished(Clock.Now) => ("Finished", "text-bg-secondary"),
+        _ => ("Published", "text-bg-success")
+    };
+}
+<span class="badge @style">@text</span>

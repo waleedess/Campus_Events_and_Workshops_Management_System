@@ -73,16 +73,16 @@ CampusEvents/
   Data/           Database context, seed data
     Configurations/ Column lengths, constraints and relationships
     Migrations/   Database changes, in order
-  Models/         Entities, enums, role and policy names
+  Models/         Entities, form input, enums, role and policy names
   Pages/          Razor Pages
     Account/      Register, log in, profile, change password
     Admin/        Administrator pages
     Dev/          Development-only database check
     Events/       Event catalogue and details
-    Organizer/    Event management
+    Organizer/    Create, edit, publish and cancel events
     Shared/       Layout and partial views
     Student/      Registrations
-  Services/       Event queries, access rules, campus clock, date and seat texts
+  Services/       Event queries and changes, access rules, campus clock, date and seat texts
   wwwroot/        CSS, JavaScript, Bootstrap
   Program.cs      Services and request pipeline
 ```

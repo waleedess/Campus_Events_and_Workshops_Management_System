@@ -73,6 +73,11 @@
                 {
                     <p class="mb-0 text-secondary">Only student accounts can register.</p>
                 }
+
+                @if (Model.CanEdit)
+                {
+                    <a class="btn btn-outline-primary w-100 mt-3" asp-page="/Organizer/Events/Edit" asp-route-id="@item.Id">Edit event</a>
+                }
             </div>
         </div>
     </div>

@@ -9,6 +9,7 @@ public class DetailsModel(EventService events, CampusClock clock) : PageModel
 {
     public EventDetails Event { get; private set; } = null!;
     public RegistrationState State { get; private set; }
+    public bool CanEdit { get; private set; }
 
     public async Task<IActionResult> OnGetAsync(int id)
     {
@@ -21,6 +22,8 @@ public class DetailsModel(EventService events, CampusClock clock) : PageModel
 
         Event = details;
         State = details.GetState(clock.Now);
+        CanEdit = EventAccess.CanManage(User, details.OrganizerId)
+            && State is not (RegistrationState.Cancelled or RegistrationState.Finished);
         return Page();
     }
 }

@@ -12,4 +12,18 @@ public static class EventAccess
             || (user.IsInRole(Roles.Organizer)
                 && user.FindFirstValue(ClaimTypes.NameIdentifier) == organizerId);
     }
+
+    // The same rule as a query filter: other people's events simply are not found.
+    public static IQueryable<Event> ManageableBy(this IQueryable<Event> events, ClaimsPrincipal user)
+    {
+        if (user.IsInRole(Roles.Administrator))
+        {
+            return events;
+        }
+
+        var userId = user.IsInRole(Roles.Organizer)
+            ? user.FindFirstValue(ClaimTypes.NameIdentifier)
+            : null;
+        return events.Where(e => userId != null && e.OrganizerId == userId);
+    }
 }

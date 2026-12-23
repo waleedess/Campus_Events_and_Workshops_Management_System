@@ -34,3 +34,29 @@ public class EventDetails : EventCard
     public string OrganizerId { get; init; } = "";
     public string Organizer { get; init; } = "";
 }
+
+// A row in the organizer's list.
+public class ManagedEvent
+{
+    public int Id { get; init; }
+    public string Title { get; init; } = "";
+    public string Organizer { get; init; } = "";
+    public DateTime StartDate { get; init; }
+    public DateTime EndDate { get; init; }
+    public int Capacity { get; init; }
+    public int ConfirmedCount { get; init; }
+    public EventStatus Status { get; init; }
+
+    public bool IsFinished(DateTime now) => Status == EventStatus.Published && EndDate <= now;
+
+    // Cancelled and finished events are a record of what happened.
+    public bool CanEdit(DateTime now) => Status != EventStatus.Cancelled && !IsFinished(now);
+}
+
+// Field is a property of EventInput, or empty for a message about the whole form.
+public record FieldError(string Field, string Message);
+
+public record SaveResult(IReadOnlyList<FieldError> Errors)
+{
+    public bool Success => Errors.Count == 0;
+}

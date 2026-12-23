@@ -49,6 +49,15 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
   --bs-btn-active-border-color: var(--campus-green-dark);
 }
 
+.btn-outline-primary {
+  --bs-btn-color: var(--campus-green);
+  --bs-btn-border-color: var(--campus-green);
+  --bs-btn-hover-bg: var(--campus-green);
+  --bs-btn-hover-border-color: var(--campus-green);
+  --bs-btn-active-bg: var(--campus-green-dark);
+  --bs-btn-active-border-color: var(--campus-green-dark);
+}
+
 .btn-accent {
   --bs-btn-color: var(--campus-ink);
   --bs-btn-bg: var(--campus-marigold);
@@ -67,6 +76,10 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
 /* Forms */
 .form-narrow {
   max-width: 27rem;
+}
+
+.form-wide {
+  max-width: 44rem;
 }
 
 .form-label {
@@ -200,6 +213,24 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
   --bs-pagination-focus-color: var(--campus-green-dark);
   --bs-pagination-active-bg: var(--campus-green);
   --bs-pagination-active-border-color: var(--campus-green);
+}
+
+/* Organizer pages */
+.nav-underline .nav-link {
+  color: var(--campus-ink);
+}
+
+.nav-underline .nav-link.active {
+  color: var(--campus-green);
+}
+
+/* Keeps screen-reader-only text from widening the page on phones. */
+.table-responsive {
+  position: relative;
+}
+
+.event-table td:first-child {
+  min-width: 14rem;
 }
 
 /* Event details */

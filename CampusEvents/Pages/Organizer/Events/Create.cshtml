@@ -1,0 +1,23 @@
+@page
+@model CampusEvents.Pages.Organizer.Events.CreateModel
+@{
+    ViewData["Title"] = "Create event";
+}
+
+<div class="container py-5">
+    <div class="form-wide">
+        <p class="mb-3"><a asp-page="Index">Manage events</a></p>
+        <h1 class="h2 mb-4">Create event</h1>
+
+        <form method="post">
+            <partial name="_EventForm" for="Input" />
+            <button type="submit" class="btn btn-primary" asp-page-handler="Publish">Publish</button>
+            <button type="submit" class="btn btn-outline-primary" asp-page-handler="">Save as draft</button>
+            <a class="btn btn-link" asp-page="Index">Discard</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

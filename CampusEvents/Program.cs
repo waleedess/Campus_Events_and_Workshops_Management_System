@@ -48,6 +48,7 @@ builder.Services.AddAuthorizationBuilder()
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<CampusClock>();
 builder.Services.AddScoped<EventService>();
+builder.Services.AddScoped<EventManagementService>();
 
 // Every page in these folders is protected, including pages added later.
 builder.Services.AddRazorPages(options =>
