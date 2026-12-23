@@ -1,0 +1,31 @@
+@page "{id:int?}"
+@model CampusEvents.Pages.Admin.Categories.EditModel
+@{
+    ViewData["Title"] = Model.IsNew ? "Add category" : "Edit category";
+}
+
+<div class="container py-5">
+    <div class="form-narrow">
+        <p class="mb-3"><a asp-page="Index">Categories</a></p>
+        <h1 class="h2 mb-4">@ViewData["Title"]</h1>
+
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Input.Name" class="form-label"></label>
+                <input asp-for="Input.Name" class="form-control" />
+                <span asp-validation-for="Input.Name" class="text-danger small"></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="Input.Description" class="form-label"></label>
+                <textarea asp-for="Input.Description" class="form-control" rows="2"></textarea>
+                <span asp-validation-for="Input.Description" class="text-danger small"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Save category</button>
+            <a class="btn btn-link" asp-page="Index">Discard</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

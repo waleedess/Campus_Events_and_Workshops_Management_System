@@ -1,0 +1,59 @@
+@page
+@model CampusEvents.Pages.Admin.Categories.IndexModel
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<div class="container py-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <h1 class="h2 mb-0">Categories</h1>
+        <a class="btn btn-primary" asp-page="Edit">Add category</a>
+    </div>
+
+    <partial name="_StatusMessage" model="Model.StatusMessage" />
+    <partial name="_ErrorMessage" model="Model.ErrorMessage" />
+
+    @if (Model.Categories.Count == 0)
+    {
+        <p class="text-secondary mb-0">There are no categories yet. Organizers need at least one to create an event.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">Category</th>
+                        <th scope="col">Events</th>
+                        <th scope="col"><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var category in Model.Categories)
+                    {
+                        <tr>
+                            <td>
+                                @category.Name
+                                <br /><span class="small text-secondary">@category.Description</span>
+                            </td>
+                            <td>@category.EventCount</td>
+                            <td class="text-end">
+                                <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                                    <a class="btn btn-sm btn-outline-primary" asp-page="Edit" asp-route-id="@category.Id"
+                                       aria-label="Edit @category.Name">Edit</a>
+                                    @if (category.EventCount == 0)
+                                    {
+                                        <form method="post" asp-page-handler="Delete" asp-route-id="@category.Id">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Delete @category.Name">Delete</button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="small text-secondary mb-0">Only a category without events can be deleted.</p>
+    }
+</div>

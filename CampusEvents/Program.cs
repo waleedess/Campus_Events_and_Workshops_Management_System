@@ -40,6 +40,10 @@ builder.Services.ConfigureApplicationCookie(options =>
     };
 });
 
+// A changed role, a locked account or a new password reaches open sessions within a minute.
+builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+    options.ValidationInterval = TimeSpan.FromMinutes(1));
+
 builder.Services.AddAuthorizationBuilder()
     .AddPolicy(Policies.StudentOnly, policy => policy.RequireRole(Roles.Student))
     .AddPolicy(Policies.ManageEvents, policy => policy.RequireRole(Roles.Organizer, Roles.Administrator))
@@ -51,6 +55,8 @@ builder.Services.AddScoped<EventService>();
 builder.Services.AddScoped<EventManagementService>();
 builder.Services.AddScoped<RegistrationService>();
 builder.Services.AddScoped<AttendanceService>();
+builder.Services.AddScoped<UserAdminService>();
+builder.Services.AddScoped<CategoryService>();
 
 // Every page in these folders is protected, including pages added later.
 builder.Services.AddRazorPages(options =>

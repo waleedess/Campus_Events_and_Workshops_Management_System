@@ -1,0 +1,71 @@
+@page "{id}"
+@model CampusEvents.Pages.Admin.Users.EditModel
+@{
+    var account = Model.Account;
+    ViewData["Title"] = account.FullName;
+}
+
+<div class="container py-5">
+    <div class="form-narrow">
+        <p class="mb-3"><a asp-page="Index">Users</a></p>
+        <h1 class="h2 mb-1">@account.FullName</h1>
+        <p class="text-secondary mb-4">
+            @account.Email
+            @if (account.IsLocked)
+            {
+                <span class="badge text-bg-danger ms-1">Locked</span>
+            }
+        </p>
+
+        <partial name="_StatusMessage" model="Model.StatusMessage" />
+        <partial name="_ErrorMessage" model="Model.ErrorMessage" />
+
+        @if (Model.IsSelf)
+        {
+            <p class="mb-0">This is your own account, with the role @account.Role. Only another administrator can change its role or lock it.</p>
+        }
+        else
+        {
+            <section>
+                <h2 class="h5">Role</h2>
+                @if (Model.UpcomingRegistrations > 0)
+                {
+                    <p class="text-secondary">Upcoming registrations: @Model.UpcomingRegistrations. If this person is no longer a student, the seats stay taken, and they can't cancel them.</p>
+                }
+                @if (Model.UpcomingEvents > 0)
+                {
+                    <p class="text-secondary">Upcoming events: @Model.UpcomingEvents. If this person is no longer an organizer, only administrators can manage them.</p>
+                }
+                <form method="post" asp-page-handler="Role" class="d-flex gap-2">
+                    <label for="role" class="visually-hidden">Role</label>
+                    <select id="role" name="role" class="form-select">
+                        @foreach (var role in Roles.All)
+                        {
+                            <option value="@role" selected="@(role == account.Role)">@role</option>
+                        }
+                    </select>
+                    <button type="submit" class="btn btn-primary text-nowrap">Change role</button>
+                </form>
+            </section>
+
+            <section class="mt-5">
+                @if (account.IsLocked)
+                {
+                    <h2 class="h5">Unlock account</h2>
+                    <p class="text-secondary">This person cannot log in at the moment.</p>
+                    <form method="post" asp-page-handler="Unlock">
+                        <button type="submit" class="btn btn-outline-primary">Unlock account</button>
+                    </form>
+                }
+                else
+                {
+                    <h2 class="h5">Lock account</h2>
+                    <p class="text-secondary">This person will be logged out and cannot log in until you unlock the account. Their events and registrations stay.</p>
+                    <form method="post" asp-page-handler="Lock">
+                        <button type="submit" class="btn btn-outline-danger">Lock account</button>
+                    </form>
+                }
+            </section>
+        }
+    </div>
+</div>

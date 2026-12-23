@@ -19,6 +19,7 @@
     if (User.IsInRole(Roles.Administrator))
     {
         links.Add(("Users", "/Admin/Users/Index", "/Admin/Users/"));
+        links.Add(("Categories", "/Admin/Categories/Index", "/Admin/Categories/"));
     }
     var currentPage = ViewContext.RouteData.Values["page"] as string ?? "";
 }
@@ -35,7 +36,7 @@
 <body class="d-flex flex-column min-vh-100">
     <a class="visually-hidden-focusable p-2" href="#content">Skip to content</a>
     <header>
-        <nav class="navbar navbar-expand-md site-nav" aria-label="Main">
+        <nav class="navbar navbar-expand-lg site-nav" aria-label="Main">
             <div class="container">
                 <a class="navbar-brand" asp-page="/Index">Campus Events</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu"

@@ -42,7 +42,7 @@ All of them use the password from step 2.
 | Organizer | `organizer1@campus.example` to `organizer3@campus.example` |
 | Student | `student1@campus.example` to `student12@campus.example` |
 
-Anyone who creates an account becomes a Student.
+Anyone who creates an account becomes a Student. An administrator can change the role under **Users**. The person then has to log in again; open sessions end within a minute.
 
 | Folder | Who can open it |
 |---|---|
@@ -88,14 +88,14 @@ CampusEvents/
   Models/         Entities, form input, enums, role and policy names
   Pages/          Razor Pages
     Account/      Register, log in, profile, change password
-    Admin/        Administrator pages
+    Admin/        Users, roles and categories
     Dev/          Development-only database check
     Events/       Event catalogue and details
     Organizer/    Create, edit, publish and cancel events, record attendance
     Shared/       Layout and partial views
     Student/      Current and past registrations
-  Services/       Event queries and changes, registration, attendance, access rules, campus clock, date and seat texts
+  Services/       Event queries and changes, registration, attendance, administration, access rules, campus clock, date and seat texts
   wwwroot/        CSS, JavaScript, Bootstrap
   Program.cs      Services and request pipeline
-CampusEvents.Tests/  Registration and attendance tests on a real SQL Server
+CampusEvents.Tests/  Registration, attendance and administration tests
 ```

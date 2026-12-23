@@ -98,7 +98,8 @@ public static class DatabaseSeeder
             Check(await users.CreateAsync(user, password));
         }
 
-        if (!await users.IsInRoleAsync(user, role))
+        // Keeps a role that an administrator changed later.
+        if ((await users.GetRolesAsync(user)).Count == 0)
         {
             Check(await users.AddToRoleAsync(user, role));
         }

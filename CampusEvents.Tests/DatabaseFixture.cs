@@ -19,9 +19,11 @@ public class DatabaseFixture : IAsyncLifetime
     public const string Collection = "Database";
 
     private ServiceProvider services = null!;
-    private int categoryId;
-    private string organizerId = "";
     private int userNumber;
+    private string organizerId = "";
+
+    // The category of every event these tests create.
+    public int CategoryId { get; private set; }
 
     public async Task InitializeAsync()
     {
@@ -37,13 +39,18 @@ public class DatabaseFixture : IAsyncLifetime
         };
 
         var collection = new ServiceCollection();
+        collection.AddLogging();
         // The same key length as in Program.cs, so the model matches the migration.
-        collection.Configure<IdentityOptions>(options => options.Stores.MaxLengthForKeys = 128);
+        collection.AddIdentityCore<ApplicationUser>(options => options.Stores.MaxLengthForKeys = 128)
+            .AddRoles<IdentityRole>()
+            .AddEntityFrameworkStores<ApplicationDbContext>();
         collection.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connection.ConnectionString));
         collection.AddSingleton(TimeProvider.System);
         collection.AddSingleton<CampusClock>();
         collection.AddScoped<RegistrationService>();
         collection.AddScoped<AttendanceService>();
+        collection.AddScoped<UserAdminService>();
+        collection.AddScoped<CategoryService>();
         services = collection.BuildServiceProvider();
 
         await UseDatabaseAsync(async db =>
@@ -54,9 +61,17 @@ public class DatabaseFixture : IAsyncLifetime
             var category = new Category { Name = "Test" };
             db.Categories.Add(category);
             await db.SaveChangesAsync();
-            categoryId = category.Id;
+            CategoryId = category.Id;
         });
         organizerId = (await AddStudentsAsync(1))[0];
+
+        await UseAsync<RoleManager<IdentityRole>>(async roles =>
+        {
+            foreach (var role in Roles.All)
+            {
+                await roles.CreateAsync(new IdentityRole(role));
+            }
+        });
     }
 
     public async Task DisposeAsync()
@@ -68,10 +83,12 @@ public class DatabaseFixture : IAsyncLifetime
     public DateTime Now => services.GetRequiredService<CampusClock>().Now;
 
     // Each call gets its own database connection, like a separate visitor.
-    public async Task UseDatabaseAsync(Func<ApplicationDbContext, Task> work)
+    public Task UseDatabaseAsync(Func<ApplicationDbContext, Task> work) => UseAsync(work);
+
+    public async Task UseAsync<T>(Func<T, Task> work) where T : notnull
     {
         await using var scope = services.CreateAsyncScope();
-        await work(scope.ServiceProvider.GetRequiredService<ApplicationDbContext>());
+        await work(scope.ServiceProvider.GetRequiredService<T>());
     }
 
     public async Task<RegisterResult> RegisterAsync(int eventId, string studentId)
@@ -132,7 +149,7 @@ public class DatabaseFixture : IAsyncLifetime
             Title = "Test event",
             Description = "Test",
             Venue = "Test",
-            CategoryId = categoryId,
+            CategoryId = CategoryId,
             OrganizerId = organizerId,
             StartDate = Now.AddHours(startInHours),
             EndDate = Now.AddHours(startInHours + 2),
