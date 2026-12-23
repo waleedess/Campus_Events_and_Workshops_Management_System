@@ -1,3 +1,4 @@
+// Member 2
 using CampusEvents.Data;
 using CampusEvents.Models;
 using Microsoft.EntityFrameworkCore;
@@ -34,6 +35,7 @@ public class ReportService(ApplicationDbContext db, CampusClock clock)
         };
     }
 
+    // Member 2
     public Task<List<CategoryReport>> GetCategoriesAsync()
     {
         var now = clock.Now;
@@ -57,6 +59,7 @@ public class ReportService(ApplicationDbContext db, CampusClock clock)
             .ToListAsync();
     }
 
+    // Member 2
     // Published events that have started, newest first.
     public async Task<PagedResult<AttendanceReport>> GetAttendanceAsync(int page)
     {
@@ -88,6 +91,7 @@ public class ReportService(ApplicationDbContext db, CampusClock clock)
         return new PagedResult<AttendanceReport>(items, total, page, totalPages);
     }
 
+    // Member 2
     // A whole-number percentage, or null when there is nothing to divide by.
     public static int? Percent(int part, int whole) =>
         whole == 0 ? null : (int)Math.Round(100.0 * part / whole, MidpointRounding.AwayFromZero);

@@ -1,3 +1,4 @@
+// Member 2
 using CampusEvents.Data;
 using CampusEvents.Models;
 using Microsoft.AspNetCore.Identity;
@@ -38,6 +39,7 @@ public class UserAdminService(
         return new PagedResult<UserRow>(items, total, page, totalPages);
     }
 
+    // Member 2
     public Task<UserRow?> FindAsync(string id)
     {
         return ToRows(db.Users.Where(u => u.Id == id)).FirstOrDefaultAsync();
@@ -54,6 +56,7 @@ public class UserAdminService(
         return (events, registrations);
     }
 
+    // Member 2
     // Returns null when it worked, or the message to show. Administrators cannot
     // change themselves, so the site always keeps at least one administrator.
     public async Task<string?> ChangeRoleAsync(string id, string? role, string currentUserId)
@@ -98,6 +101,7 @@ public class UserAdminService(
         return null;
     }
 
+    // Member 2
     public async Task<string?> LockAsync(string id, string currentUserId)
     {
         if (id == currentUserId)
@@ -132,6 +136,7 @@ public class UserAdminService(
         return null;
     }
 
+    // Member 2
     public async Task<string?> UnlockAsync(string id)
     {
         var user = await users.FindByIdAsync(id);
@@ -148,6 +153,7 @@ public class UserAdminService(
         return result.Succeeded ? null : Describe(result);
     }
 
+    // Member 2
     private IQueryable<UserRow> ToRows(IQueryable<ApplicationUser> query)
     {
         var now = timeProvider.GetUtcNow();

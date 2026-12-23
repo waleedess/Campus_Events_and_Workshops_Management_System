@@ -1,3 +1,4 @@
+// Member 3
 namespace CampusEvents.Models;
 
 public enum RegistrationState

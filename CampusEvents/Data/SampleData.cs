@@ -1,3 +1,4 @@
+// Member 1
 using CampusEvents.Models;
 
 namespace CampusEvents.Data;
@@ -30,6 +31,7 @@ public static class SampleData
         ("student12@campus.example", "Malak Essam")
     ];
 
+    // Member 1
     // Day: days from today. Closes: days before the event that registration ends.
     // Taken: confirmed registrations, at most one per sample student.
     private record Sample(
@@ -47,6 +49,7 @@ public static class SampleData
         ("Community", "Volunteering and student life.")
     ];
 
+    // Member 1
     private static readonly Sample[] Samples =
     [
         // Past, attendance recorded
@@ -116,6 +119,7 @@ public static class SampleData
             "Learn to run a tutoring session and support other students.", Status: EventStatus.Draft)
     ];
 
+    // Member 1
     public static List<Event> CreateEvents(
         IReadOnlyList<ApplicationUser> organizers, IReadOnlyList<ApplicationUser> students, DateTime now)
     {
@@ -150,6 +154,7 @@ public static class SampleData
         return events;
     }
 
+    // Member 1
     private static void AddRegistrations(
         Event item, int eventIndex, IReadOnlyList<ApplicationUser> students, DateTime now)
     {

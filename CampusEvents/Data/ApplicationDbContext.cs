@@ -1,3 +1,4 @@
+// Member 1
 using CampusEvents.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;

@@ -1,3 +1,4 @@
+// Member 2
 namespace CampusEvents.Models;
 
 // Names of the access rules defined in Program.cs.

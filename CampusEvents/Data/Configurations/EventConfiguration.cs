@@ -1,3 +1,4 @@
+// Member 1
 using CampusEvents.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -16,6 +17,7 @@ public class EventConfiguration : IEntityTypeConfiguration<Event>
         // Stored as text so the table is readable in SSMS.
         builder.Property(e => e.Status).HasConversion<string>().HasMaxLength(20);
 
+        // Member 1
         // The last line of defence: SQL Server refuses rows that break these.
         builder.ToTable(table =>
         {
@@ -28,6 +30,7 @@ public class EventConfiguration : IEntityTypeConfiguration<Event>
         // The catalogue filters by status and sorts by start date.
         builder.HasIndex(e => new { e.Status, e.StartDate });
 
+        // Member 1
         builder.HasOne(e => e.Category)
             .WithMany(c => c.Events)
             .HasForeignKey(e => e.CategoryId)

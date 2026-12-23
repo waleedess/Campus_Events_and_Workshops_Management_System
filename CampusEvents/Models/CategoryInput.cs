@@ -1,3 +1,4 @@
+// Member 4
 using System.ComponentModel.DataAnnotations;
 
 namespace CampusEvents.Models;

@@ -1,3 +1,4 @@
+// Member 1
 using CampusEvents.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;

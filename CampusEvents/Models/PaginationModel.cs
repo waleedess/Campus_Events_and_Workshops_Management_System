@@ -1,3 +1,4 @@
+// Member 3
 namespace CampusEvents.Models;
 
 // Data for Pages/Shared/_Pagination.cshtml. Query holds the values to keep in each link.

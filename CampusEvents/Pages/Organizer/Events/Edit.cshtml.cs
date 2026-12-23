@@ -1,3 +1,4 @@
+// Member 4
 using CampusEvents.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -25,6 +26,7 @@ public class EditModel(EventManagementService management, EventService events, C
 
     public Task<IActionResult> OnPostPublishAsync(int id) => SaveAsync(id, publish: true);
 
+    // Member 4
     public async Task<IActionResult> OnPostUnpublishAsync(int id)
     {
         if (await LoadAsync(id) is { } stop)
@@ -61,6 +63,7 @@ public class EditModel(EventManagementService management, EventService events, C
         return RedirectToPage("Index");
     }
 
+    // Member 4
     private async Task<IActionResult> SaveAsync(int id, bool publish)
     {
         if (await LoadAsync(id) is { } stop)
@@ -86,6 +89,7 @@ public class EditModel(EventManagementService management, EventService events, C
         return RedirectToPage("Index");
     }
 
+    // Member 4
     // Returns null when this user may edit the event, or the response to send instead.
     private async Task<IActionResult?> LoadAsync(int id)
     {

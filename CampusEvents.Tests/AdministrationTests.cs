@@ -1,3 +1,4 @@
+// Member 2
 using CampusEvents.Models;
 using CampusEvents.Services;
 using Microsoft.AspNetCore.Identity;
@@ -45,6 +46,7 @@ public class AdministrationTests(DatabaseFixture database)
         });
     }
 
+    // Member 4
     [Fact]
     public async Task A_category_can_be_deleted_only_while_no_event_uses_it()
     {

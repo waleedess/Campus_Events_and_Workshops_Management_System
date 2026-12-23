@@ -1,3 +1,4 @@
+@* Member 3 *@
 @page "{id:int}"
 @model CampusEvents.Pages.Events.DetailsModel
 @{
@@ -48,6 +49,7 @@
                     <dd class="mb-0">@item.AvailableSeats of @item.Capacity left</dd>
                 </dl>
 
+                @* Member 5 *@
                 @if (Model.IsRegistered)
                 {
                     <p class="fw-semibold mb-0">
@@ -93,6 +95,7 @@
                     <p class="mb-0 text-secondary">Only student accounts can register.</p>
                 }
 
+                @* Member 3 *@
                 @if (Model.CanManage && Model.State != RegistrationState.Draft)
                 {
                     <a class="btn btn-outline-primary w-100 mt-3" asp-page="/Organizer/Attendance" asp-route-id="@item.Id">Participants</a>

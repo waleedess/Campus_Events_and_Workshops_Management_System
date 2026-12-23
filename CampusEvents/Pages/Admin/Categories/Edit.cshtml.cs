@@ -1,3 +1,4 @@
+// Member 4
 using CampusEvents.Models;
 using CampusEvents.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -31,6 +32,7 @@ public class EditModel(CategoryService categories) : PageModel
         return Page();
     }
 
+    // Member 4
     public async Task<IActionResult> OnPostAsync(int? id)
     {
         IsNew = id is null;

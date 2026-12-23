@@ -1,3 +1,4 @@
+// Member 4
 using System.Security.Claims;
 using CampusEvents.Data;
 using CampusEvents.Models;
@@ -44,6 +45,7 @@ public class EventManagementService(ApplicationDbContext db, CampusClock clock)
         return new PagedResult<ManagedEvent>(items, total, page, totalPages);
     }
 
+    // Member 4
     public Task<ManagedEvent?> FindAsync(int id, ClaimsPrincipal user)
     {
         return db.Events
@@ -83,6 +85,7 @@ public class EventManagementService(ApplicationDbContext db, CampusClock clock)
             .FirstOrDefaultAsync();
     }
 
+    // Member 4
     // The input has already passed the checks in EventInput.
     public async Task<SaveResult> CreateAsync(EventInput input, ClaimsPrincipal user, bool publish)
     {
@@ -110,6 +113,7 @@ public class EventManagementService(ApplicationDbContext db, CampusClock clock)
         return new SaveResult([]);
     }
 
+    // Member 4
     // Publish applies to drafts only. A published event stays published.
     public async Task<SaveResult> UpdateAsync(int id, EventInput input, ClaimsPrincipal user, bool publish)
     {
@@ -152,6 +156,7 @@ public class EventManagementService(ApplicationDbContext db, CampusClock clock)
             : new SaveResult([new FieldError("", "The event changed while you were editing it. Check the values and save again.")]);
     }
 
+    // Member 4
     // Only while nobody is registered: students must not lose sight of an event.
     public async Task<bool> UnpublishAsync(int id, ClaimsPrincipal user)
     {
@@ -177,6 +182,7 @@ public class EventManagementService(ApplicationDbContext db, CampusClock clock)
             .ExecuteUpdateAsync(set => set.SetProperty(e => e.Status, EventStatus.Cancelled)) == 1;
     }
 
+    // Member 4
     // Rules that need the clock or the database.
     private async Task<List<FieldError>> CheckAsync(
         EventInput input, DateTime? currentStart, int confirmedCount, bool publish)

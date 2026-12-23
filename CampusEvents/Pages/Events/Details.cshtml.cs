@@ -1,3 +1,4 @@
+// Member 3
 using System.Security.Claims;
 using CampusEvents.Models;
 using CampusEvents.Services;
@@ -23,6 +24,7 @@ public class DetailsModel(EventService events, RegistrationService registrations
     [TempData]
     public string? ErrorMessage { get; set; }
 
+    // Member 3
     public async Task<IActionResult> OnGetAsync(int id)
     {
         var details = await events.GetDetailsAsync(id, User);
@@ -42,6 +44,7 @@ public class DetailsModel(EventService events, RegistrationService registrations
         return Page();
     }
 
+    // Member 5
     public async Task<IActionResult> OnPostRegisterAsync(int id)
     {
         // Anyone can open this page, so the action checks the role itself.

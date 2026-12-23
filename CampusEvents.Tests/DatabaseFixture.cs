@@ -1,3 +1,4 @@
+// Member 1
 using System.Security.Claims;
 using CampusEvents.Data;
 using CampusEvents.Models;
@@ -81,6 +82,7 @@ public class DatabaseFixture : IAsyncLifetime
         await services.DisposeAsync();
     }
 
+    // Member 1
     public DateTime Now => services.GetRequiredService<CampusClock>().Now;
 
     // Each call gets its own database connection, like a separate visitor.
@@ -118,6 +120,7 @@ public class DatabaseFixture : IAsyncLifetime
     public static ClaimsPrincipal SignedIn(string userId, string role) => new(new ClaimsIdentity(
         [new Claim(ClaimTypes.NameIdentifier, userId), new Claim(ClaimTypes.Role, role)], "Test"));
 
+    // Member 1
     public async Task<List<string>> AddStudentsAsync(int count)
     {
         var students = Enumerable.Range(0, count).Select(_ =>
@@ -190,6 +193,7 @@ public class DatabaseFixture : IAsyncLifetime
         return registration.Id;
     }
 
+    // Member 1
     public async Task<List<AttendanceStatus>> GetAttendanceAsync(int registrationId)
     {
         List<AttendanceStatus> result = [];

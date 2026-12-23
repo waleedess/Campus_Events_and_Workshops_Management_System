@@ -1,3 +1,4 @@
+// Member 5
 using System.Security.Claims;
 using CampusEvents.Data;
 using CampusEvents.Models;
@@ -34,6 +35,7 @@ public class AttendanceService(ApplicationDbContext db, CampusClock clock)
         return new PagedResult<Participant>(items, total, page, totalPages);
     }
 
+    // Member 5
     public async Task<AttendanceSummary> GetSummaryAsync(int eventId)
     {
         var confirmed = Confirmed(eventId);
@@ -46,6 +48,7 @@ public class AttendanceService(ApplicationDbContext db, CampusClock clock)
         return new AttendanceSummary(attended, absent, total - attended - absent);
     }
 
+    // Member 5
     // Marks maps a registration id to attended or absent.
     public async Task<AttendanceResult> SaveAsync(
         int eventId, IReadOnlyDictionary<int, AttendanceStatus> marks, ClaimsPrincipal user)
@@ -96,6 +99,7 @@ public class AttendanceService(ApplicationDbContext db, CampusClock clock)
         }
     }
 
+    // Member 5
     private IQueryable<EventRegistration> Confirmed(int eventId)
     {
         return db.EventRegistrations.Where(r =>

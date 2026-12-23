@@ -1,3 +1,4 @@
+// Member 5
 using CampusEvents.Models;
 using CampusEvents.Services;
 using Microsoft.EntityFrameworkCore;
@@ -33,6 +34,7 @@ public class RegistrationTests(DatabaseFixture database)
         Assert.Equal((1, 1, 1), await database.CountAsync(eventId));
     }
 
+    // Member 5
     [Fact]
     public async Task Ten_cancel_clicks_return_one_seat()
     {
@@ -83,6 +85,7 @@ public class RegistrationTests(DatabaseFixture database)
         Assert.Equal((1, 1, 1), await database.CountAsync(eventId));
     }
 
+    // Member 5
     [Theory]
     [InlineData(EventStatus.Cancelled, 24, RegisterResult.EventCancelled)]
     [InlineData(EventStatus.Draft, 24, RegisterResult.NotFound)]
@@ -123,6 +126,7 @@ public class RegistrationTests(DatabaseFixture database)
         Assert.Contains("CK_Events_ConfirmedCount", error.ToString());
     }
 
+    // Member 5
     // Holds every task at a starting line, then releases them together.
     private static async Task<T[]> AtOnceAsync<T>(IEnumerable<Func<Task<T>>> actions)
     {

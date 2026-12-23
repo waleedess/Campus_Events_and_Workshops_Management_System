@@ -1,3 +1,4 @@
+// Member 2
 using System.ComponentModel.DataAnnotations;
 using CampusEvents.Models;
 using Microsoft.AspNetCore.Identity;
@@ -29,6 +30,7 @@ public class LoginModel(SignInManager<ApplicationUser> signInManager) : PageMode
         public bool RememberMe { get; set; }
     }
 
+    // Member 2
     public IActionResult OnGet()
     {
         return signInManager.IsSignedIn(User) ? RedirectToPage("/Index") : Page();

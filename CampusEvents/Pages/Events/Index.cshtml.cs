@@ -1,3 +1,4 @@
+// Member 3
 using CampusEvents.Models;
 using CampusEvents.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -34,6 +35,7 @@ public class IndexModel(EventService events) : PageModel
     public bool HasFilters => Query().Count > 0;
     public bool DatesReversed => From > To;
 
+    // Member 3
     public async Task OnGetAsync()
     {
         Categories = new SelectList(await events.GetCategoriesAsync(), nameof(Category.Id), nameof(Category.Name));
@@ -41,6 +43,7 @@ public class IndexModel(EventService events) : PageModel
         Pagination = new PaginationModel(Results.Page, Results.TotalPages, Query());
     }
 
+    // Member 3
     private Dictionary<string, string> Query()
     {
         var query = new Dictionary<string, string>();

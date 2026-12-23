@@ -1,3 +1,4 @@
+// Member 3
 using System.Security.Claims;
 using CampusEvents.Data;
 using CampusEvents.Models;
@@ -60,6 +61,7 @@ public class EventService(ApplicationDbContext db, CampusClock clock)
         return new PagedResult<EventCard>(items, total, page, totalPages);
     }
 
+    // Member 3
     // Open events with the largest share of seats taken.
     public Task<List<EventCard>> GetFillingUpAsync(int count)
     {
@@ -84,6 +86,7 @@ public class EventService(ApplicationDbContext db, CampusClock clock)
         return ToCards(events).Take(count).ToListAsync();
     }
 
+    // Member 3
     // Returns null when the event does not exist or this user may not see it.
     public async Task<EventDetails?> GetDetailsAsync(int id, ClaimsPrincipal user)
     {
@@ -117,6 +120,7 @@ public class EventService(ApplicationDbContext db, CampusClock clock)
         return details;
     }
 
+    // Member 3
     public Task<List<Category>> GetCategoriesAsync()
     {
         return db.Categories.OrderBy(c => c.Name).ToListAsync();

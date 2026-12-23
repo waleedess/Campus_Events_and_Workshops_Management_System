@@ -1,3 +1,4 @@
+// Member 5
 using CampusEvents.Data;
 using CampusEvents.Models;
 using Microsoft.EntityFrameworkCore;
@@ -29,6 +30,7 @@ public class RegistrationService(ApplicationDbContext db, CampusClock clock)
             return await ExplainRefusalAsync(eventId, studentId, now);
         }
 
+        // Member 5
         // A student who cancelled earlier gets the same row back.
         var reactivated = await db.EventRegistrations
             .Where(r => r.EventId == eventId
@@ -61,6 +63,7 @@ public class RegistrationService(ApplicationDbContext db, CampusClock clock)
         return RegisterResult.Registered;
     }
 
+    // Member 5
     // Allowed until the registration deadline, while others can still take the seat.
     public async Task<bool> CancelAsync(int eventId, string studentId)
     {
@@ -100,6 +103,7 @@ public class RegistrationService(ApplicationDbContext db, CampusClock clock)
             && r.Status == RegistrationStatus.Confirmed);
     }
 
+    // Member 5
     // Events still ahead, soonest first. Includes cancelled events, so the student notices.
     public Task<List<StudentRegistration>> GetCurrentAsync(string studentId)
     {
@@ -134,6 +138,7 @@ public class RegistrationService(ApplicationDbContext db, CampusClock clock)
         return new PagedResult<StudentRegistration>(items, total, page, totalPages);
     }
 
+    // Member 5
     private async Task<RegisterResult> ExplainRefusalAsync(int eventId, string studentId, DateTime now)
     {
         if (await IsRegisteredAsync(eventId, studentId))
@@ -172,6 +177,7 @@ public class RegistrationService(ApplicationDbContext db, CampusClock clock)
     }
 }
 
+// Member 5
 public enum RegisterResult
 {
     Registered,

@@ -1,3 +1,4 @@
+// Member 2
 using System.ComponentModel.DataAnnotations;
 using CampusEvents.Models;
 using Microsoft.AspNetCore.Identity;
@@ -32,6 +33,7 @@ public class ProfileModel(
         public string? PhoneNumber { get; set; }
     }
 
+    // Member 2
     public async Task<IActionResult> OnGetAsync()
     {
         // Always the signed-in user: no id is accepted from the request.
@@ -46,6 +48,7 @@ public class ProfileModel(
         return Page();
     }
 
+    // Member 2
     public async Task<IActionResult> OnPostAsync()
     {
         var user = await userManager.GetUserAsync(User);
@@ -80,6 +83,7 @@ public class ProfileModel(
         return RedirectToPage();
     }
 
+    // Member 2
     private async Task LoadAccountAsync(ApplicationUser user)
     {
         Email = user.Email ?? "";

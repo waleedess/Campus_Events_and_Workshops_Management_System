@@ -1,3 +1,4 @@
+// Member 3
 using CampusEvents.Models;
 
 namespace CampusEvents.Services;
@@ -35,6 +36,7 @@ public class EventDetails : EventCard
     public string Organizer { get; init; } = "";
 }
 
+// Member 4
 // A row in the organizer's list.
 public class ManagedEvent
 {

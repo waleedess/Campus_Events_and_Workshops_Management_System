@@ -1,3 +1,4 @@
+// Member 4
 using System.ComponentModel.DataAnnotations;
 
 namespace CampusEvents.Models;
@@ -43,6 +44,7 @@ public class EventInput : IValidatableObject
     [Display(Name = "Seats")]
     public int? Capacity { get; set; }
 
+    // Member 4
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         if (EndDate <= StartDate)

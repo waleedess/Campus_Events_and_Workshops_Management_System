@@ -1,3 +1,4 @@
+// Member 1
 using CampusEvents.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;

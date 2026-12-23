@@ -1,3 +1,4 @@
+// Member 2
 using System.ComponentModel.DataAnnotations;
 using CampusEvents.Models;
 using Microsoft.AspNetCore.Identity;
@@ -40,11 +41,13 @@ public class RegisterModel(
         public string ConfirmPassword { get; set; } = "";
     }
 
+    // Member 2
     public IActionResult OnGet()
     {
         return signInManager.IsSignedIn(User) ? RedirectToPage("/Index") : Page();
     }
 
+    // Member 2
     public async Task<IActionResult> OnPostAsync()
     {
         if (!ModelState.IsValid)
@@ -81,6 +84,7 @@ public class RegisterModel(
         return LocalRedirect(Url.IsLocalUrl(ReturnUrl) ? ReturnUrl : "/");
     }
 
+    // Member 2
     private void AddErrors(IdentityResult result)
     {
         foreach (var error in result.Errors)

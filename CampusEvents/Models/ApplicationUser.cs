@@ -1,3 +1,4 @@
+// Member 2
 using Microsoft.AspNetCore.Identity;
 
 namespace CampusEvents.Models;

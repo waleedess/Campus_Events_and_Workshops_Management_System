@@ -1,3 +1,4 @@
+// Member 2
 namespace CampusEvents.Models;
 
 public static class Roles

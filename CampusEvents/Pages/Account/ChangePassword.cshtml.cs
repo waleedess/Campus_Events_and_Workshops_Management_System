@@ -1,3 +1,4 @@
+// Member 2
 using System.ComponentModel.DataAnnotations;
 using CampusEvents.Models;
 using Microsoft.AspNetCore.Identity;

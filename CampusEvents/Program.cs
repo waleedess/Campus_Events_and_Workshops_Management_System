@@ -1,3 +1,4 @@
+// Member 1
 using CampusEvents.Data;
 using CampusEvents.Models;
 using CampusEvents.Services;
@@ -12,6 +13,7 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 
+// Member 1 and Member 2
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     {
         options.User.RequireUniqueEmail = true;
@@ -44,11 +46,13 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.Configure<SecurityStampValidatorOptions>(options =>
     options.ValidationInterval = TimeSpan.FromMinutes(1));
 
+// Member 1 and Member 2
 builder.Services.AddAuthorizationBuilder()
     .AddPolicy(Policies.StudentOnly, policy => policy.RequireRole(Roles.Student))
     .AddPolicy(Policies.ManageEvents, policy => policy.RequireRole(Roles.Organizer, Roles.Administrator))
     .AddPolicy(Policies.AdministratorOnly, policy => policy.RequireRole(Roles.Administrator));
 
+// Member 1
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<CampusClock>();
 builder.Services.AddScoped<EventService>();
@@ -59,6 +63,7 @@ builder.Services.AddScoped<UserAdminService>();
 builder.Services.AddScoped<CategoryService>();
 builder.Services.AddScoped<ReportService>();
 
+// Member 1 and Member 2
 // Every page in these folders is protected, including pages added later.
 builder.Services.AddRazorPages(options =>
 {
@@ -69,6 +74,7 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AuthorizePage("/Account/ChangePassword");
 });
 
+// Member 1
 var app = builder.Build();
 
 await DatabaseSeeder.InitializeAsync(app);
@@ -81,6 +87,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// Member 1
 // Shows Pages/Status.cshtml for 404 and other empty error responses.
 app.UseStatusCodePagesWithReExecute("/Status/{0}");
 

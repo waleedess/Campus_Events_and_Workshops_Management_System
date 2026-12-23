@@ -1,3 +1,4 @@
+// Member 1
 using CampusEvents.Models;
 using CampusEvents.Services;
 using Microsoft.AspNetCore.Identity;
@@ -48,6 +49,7 @@ public static class DatabaseSeeder
         }
     }
 
+    // Member 1
     private static async Task AddSampleDataAsync(
         ApplicationDbContext db, UserManager<ApplicationUser> users, CampusClock clock, string? password)
     {
@@ -74,6 +76,7 @@ public static class DatabaseSeeder
         await db.SaveChangesAsync();
     }
 
+    // Member 1
     private static async Task<ApplicationUser> EnsureUserAsync(
         UserManager<ApplicationUser> users, string email, string fullName, string role, string? password)
     {

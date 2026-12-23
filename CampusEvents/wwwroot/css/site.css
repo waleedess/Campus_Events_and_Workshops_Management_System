@@ -1,3 +1,4 @@
+/* Member 3 */
 /* Site colours. Change them here and the whole site follows. */
 :root {
   --campus-ink: #1d2430;
@@ -23,6 +24,7 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
   outline-offset: 2px;
 }
 
+/* Member 3 */
 /* Navigation */
 .site-nav {
   border-bottom: 1px solid var(--campus-line);
@@ -73,6 +75,7 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
   --bs-btn-hover-color: var(--campus-green-dark);
 }
 
+/* Member 3 */
 /* Forms */
 .form-narrow {
   max-width: 27rem;
@@ -117,6 +120,7 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
   --bs-dropdown-link-active-bg: var(--campus-green);
 }
 
+/* Member 3 */
 /* Home page */
 .hero {
   padding: clamp(2.5rem, 6vw, 4rem) 0;
@@ -146,6 +150,7 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
   border-color: transparent;
 }
 
+/* Member 3 */
 /* Event cards look like a ticket: the date is on the stub. */
 .ticket {
   position: relative;
@@ -201,6 +206,7 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
   font-weight: 600;
 }
 
+/* Member 3 */
 /* Catalogue */
 .filters {
   padding-bottom: 1.5rem;

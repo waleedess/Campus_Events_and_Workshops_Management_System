@@ -1,3 +1,4 @@
+// Member 4
 using System.Data.Common;
 using CampusEvents.Data;
 using CampusEvents.Models;
@@ -31,6 +32,7 @@ public class CategoryService(ApplicationDbContext db)
             .FirstOrDefaultAsync();
     }
 
+    // Member 4
     // Adds a category when id is null. Returns null when it worked, or the message to show.
     public async Task<string?> SaveAsync(int? id, CategoryInput input)
     {
@@ -70,6 +72,7 @@ public class CategoryService(ApplicationDbContext db)
         }
     }
 
+    // Member 4
     // Only while no event uses it.
     public async Task<bool> DeleteAsync(int id)
     {

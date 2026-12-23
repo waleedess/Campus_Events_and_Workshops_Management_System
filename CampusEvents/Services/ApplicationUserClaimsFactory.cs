@@ -1,3 +1,4 @@
+// Member 2
 using System.Security.Claims;
 using CampusEvents.Models;
 using Microsoft.AspNetCore.Identity;
