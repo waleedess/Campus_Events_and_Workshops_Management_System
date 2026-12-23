@@ -1,0 +1,36 @@
+@page
+@model CampusEvents.Pages.Dev.DatabaseModel
+@{
+    ViewData["Title"] = "Database check";
+}
+
+<div class="container py-5">
+    <h1 class="h2 mb-4">Database check</h1>
+
+    @if (Model.Error is null)
+    {
+        <div class="alert alert-success">Connected to SQL Server.</div>
+    }
+    else
+    {
+        <div class="alert alert-danger">
+            <p class="fw-semibold mb-1">Could not connect to SQL Server.</p>
+            <p class="mb-0">@Model.Error</p>
+        </div>
+        <p>Check that SQL Server is running and that <code>DefaultConnection</code> in <code>appsettings.json</code> has the right server name.</p>
+    }
+
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Server</dt>
+        <dd class="col-sm-9 text-break">@Model.Server</dd>
+        <dt class="col-sm-3">Database</dt>
+        <dd class="col-sm-9">@Model.Database</dd>
+        @if (Model.Error is null)
+        {
+            <dt class="col-sm-3">SQL Server version</dt>
+            <dd class="col-sm-9">@Model.ServerVersion</dd>
+            <dt class="col-sm-3">Database created</dt>
+            <dd class="col-sm-9">@(Model.DatabaseExists ? "Yes" : "Not yet. The first migration in phase 2 creates it.")</dd>
+        }
+    </dl>
+</div>

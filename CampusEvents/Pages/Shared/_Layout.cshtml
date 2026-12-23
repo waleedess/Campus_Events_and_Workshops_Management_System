@@ -1,0 +1,62 @@
+@inject IWebHostEnvironment Environment
+@{
+    var title = ViewData["Title"] as string;
+    var path = Context.Request.Path;
+    var onHome = path == "/" || path.StartsWithSegments("/Index");
+    var onEvents = path.StartsWithSegments("/Events");
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(string.IsNullOrEmpty(title) ? "Campus Events" : $"{title} - Campus Events")</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable p-2" href="#content">Skip to content</a>
+    <header>
+        <nav class="navbar navbar-expand-sm site-nav" aria-label="Main">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-page="/Index">Campus Events</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu"
+                        aria-controls="site-menu" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="site-menu">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link @(onHome ? "active" : "")" aria-current="@(onHome ? "page" : null)" asp-area="" asp-page="/Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(onEvents ? "active" : "")" aria-current="@(onEvents ? "page" : null)" asp-area="" asp-page="/Events/Index">Events</a>
+                        </li>
+                    </ul>
+                    @* Phase 3: log in, register and account links go here. *@
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="content" class="flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span>&copy; @DateTime.Now.Year Campus Events</span>
+            @if (Environment.IsDevelopment())
+            {
+                <a asp-area="" asp-page="/Dev/Database">Database check</a>
+            }
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

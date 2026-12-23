@@ -1,0 +1,15 @@
+@page
+@model IndexModel
+
+<section class="hero">
+    <div class="container">
+        <h1>Events and workshops on campus</h1>
+        <p class="hero-text">See what is coming up, reserve a seat before the deadline, and keep track of everything you have signed up for.</p>
+        <a class="btn btn-accent btn-lg" asp-page="/Events/Index">Browse events</a>
+    </div>
+</section>
+
+<section class="container py-5">
+    <h2 class="h4 mb-3">Upcoming events</h2>
+    <partial name="_NoEvents" />
+</section>

@@ -1,0 +1,95 @@
+/* Site colours. Change them here and the whole site follows. */
+:root {
+  --campus-ink: #1d2430;
+  --campus-green: #14594a;
+  --campus-green-dark: #0e4338;
+  --campus-marigold: #f4b63f;
+  --campus-marigold-dark: #e0a126;
+  --campus-line: #d5dbd9;
+
+  --bs-body-color: var(--campus-ink);
+  --bs-link-color-rgb: 20, 89, 74;
+  --bs-link-hover-color-rgb: 14, 67, 56;
+}
+
+h1, h2, h3, .h1, .h2, .h3, .h4 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--campus-marigold-dark);
+  outline-offset: 2px;
+}
+
+/* Navigation */
+.site-nav {
+  border-bottom: 1px solid var(--campus-line);
+  background: #fff;
+}
+
+.site-nav .navbar-brand {
+  color: var(--campus-green);
+  font-weight: 700;
+}
+
+.site-nav .nav-link.active {
+  color: var(--campus-green);
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn-primary {
+  --bs-btn-bg: var(--campus-green);
+  --bs-btn-border-color: var(--campus-green);
+  --bs-btn-hover-bg: var(--campus-green-dark);
+  --bs-btn-hover-border-color: var(--campus-green-dark);
+  --bs-btn-active-bg: var(--campus-green-dark);
+  --bs-btn-active-border-color: var(--campus-green-dark);
+}
+
+.btn-accent {
+  --bs-btn-color: var(--campus-ink);
+  --bs-btn-bg: var(--campus-marigold);
+  --bs-btn-hover-color: var(--campus-ink);
+  --bs-btn-hover-bg: var(--campus-marigold-dark);
+  --bs-btn-active-color: var(--campus-ink);
+  --bs-btn-active-bg: var(--campus-marigold-dark);
+  font-weight: 600;
+}
+
+/* Home page */
+.hero {
+  padding: clamp(2.5rem, 6vw, 4rem) 0;
+  background: var(--campus-green);
+  color: #fff;
+}
+
+.hero h1 {
+  max-width: 20ch;
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  line-height: 1.08;
+}
+
+.hero-text {
+  max-width: 48ch;
+  margin: 1.25rem 0 2rem;
+  font-size: 1.125rem;
+}
+
+/* Empty lists look like a blank ticket with a stub on the left. */
+.ticket-empty {
+  padding: 1.75rem 1.5rem 1.75rem 5.5rem;
+  border: 1px solid var(--campus-line);
+  border-radius: 0.5rem;
+  background: linear-gradient(var(--campus-line), var(--campus-line)) 4rem 0 / 1px 100% no-repeat;
+}
+
+/* Footer */
+.site-footer {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--campus-line);
+  color: var(--bs-secondary-color);
+  font-size: 0.9rem;
+}
