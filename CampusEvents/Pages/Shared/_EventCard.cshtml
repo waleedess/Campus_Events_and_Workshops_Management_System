@@ -1,0 +1,17 @@
+@model EventCard
+@inject CampusClock Clock
+@{
+    var state = Model.GetState(Clock.Now);
+}
+<article class="ticket @(state == RegistrationState.Open ? "" : "ticket-muted")">
+    <p class="ticket-date">
+        <span class="ticket-day">@Model.StartDate.Day</span>
+        <span>@Model.StartDate.ToString("MMM")</span>
+    </p>
+    <div class="ticket-body">
+        <p class="small text-secondary mb-1">@Model.Category</p>
+        <h3 class="h5 mb-2"><a class="stretched-link" asp-page="/Events/Details" asp-route-id="@Model.Id">@Model.Title</a></h3>
+        <p class="mb-2">@Model.StartDate.ToString("dddd"), @EventText.Time(Model.StartDate)<br />@Model.Venue</p>
+        <p class="ticket-seats mb-0">@EventText.Seats(state, Model.AvailableSeats, Model.Capacity)</p>
+    </div>
+</article>

@@ -1,0 +1,79 @@
+@page "{id:int}"
+@model CampusEvents.Pages.Events.DetailsModel
+@{
+    var item = Model.Event;
+    ViewData["Title"] = item.Title;
+}
+
+<div class="container py-5">
+    <p class="mb-3"><a asp-page="/Events/Index">All events</a></p>
+
+    @if (Model.State == RegistrationState.Cancelled)
+    {
+        <div class="alert alert-danger" role="alert">This event was cancelled.</div>
+    }
+    else if (Model.State == RegistrationState.Draft)
+    {
+        <div class="alert alert-warning">This is a draft. Only its organizer and administrators can see it.</div>
+    }
+
+    <div class="row g-4 g-lg-5">
+        <div class="col-lg-7">
+            <p class="text-secondary mb-1">@item.Category</p>
+            <h1 class="mb-4">@item.Title</h1>
+            <p class="event-text">@item.Description</p>
+
+            @if (!string.IsNullOrWhiteSpace(item.Requirements))
+            {
+                <h2 class="h5 mt-4">What you need</h2>
+                <p class="event-text mb-0">@item.Requirements</p>
+            }
+        </div>
+
+        <div class="col-lg-5">
+            <div class="event-panel">
+                <dl class="mb-4">
+                    <dt>When</dt>
+                    <dd>@EventText.Day(item.StartDate)<br />@EventText.Times(item.StartDate, item.EndDate)</dd>
+                    <dt>Where</dt>
+                    <dd>@item.Venue</dd>
+                    <dt>Organizer</dt>
+                    <dd>@item.Organizer</dd>
+                    <dt>Register by</dt>
+                    <dd>@EventText.DayAndTime(item.RegistrationDeadline)</dd>
+                    <dt>Seats</dt>
+                    <dd class="mb-0">@item.AvailableSeats of @item.Capacity left</dd>
+                </dl>
+
+                @if (Model.State != RegistrationState.Open)
+                {
+                    <p class="fw-semibold mb-0">
+                        @(Model.State switch
+                        {
+                            RegistrationState.Full => "This event is full.",
+                            RegistrationState.Closed => "Registration has closed.",
+                            RegistrationState.Finished => "This event has finished.",
+                            RegistrationState.Cancelled => "Registration is not available.",
+                            _ => "Registration opens when the event is published."
+                        })
+                    </p>
+                }
+                else if (User.Identity?.IsAuthenticated != true)
+                {
+                    <a class="btn btn-primary w-100" asp-page="/Account/Login"
+                       asp-route-returnUrl="@Url.Page("/Events/Details", new { id = item.Id })">Log in to register</a>
+                }
+                else if (User.IsInRole(Roles.Student))
+                {
+                    @* Phase 6 turns this into a working form. *@
+                    <button type="button" class="btn btn-primary w-100" disabled>Register</button>
+                    <p class="small text-secondary mt-2 mb-0">Registration is built in phase 6.</p>
+                }
+                else
+                {
+                    <p class="mb-0 text-secondary">Only student accounts can register.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

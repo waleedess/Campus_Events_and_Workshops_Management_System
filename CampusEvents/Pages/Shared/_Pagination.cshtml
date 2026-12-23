@@ -1,0 +1,24 @@
+@model PaginationModel
+@* Links keep the current search and filters, and change only the page number. *@
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="Pages" class="mt-4">
+        <ul class="pagination mb-0">
+            @if (Model.Page > 1)
+            {
+                <li class="page-item"><a class="page-link" asp-all-route-data="Model.RouteFor(Model.Page - 1)" rel="prev">Previous</a></li>
+            }
+            @for (var number = Model.First; number <= Model.Last; number++)
+            {
+                var current = number == Model.Page;
+                <li class="page-item @(current ? "active" : "")">
+                    <a class="page-link" asp-all-route-data="Model.RouteFor(number)" aria-current="@(current ? "page" : null)" aria-label="Page @number">@number</a>
+                </li>
+            }
+            @if (Model.Page < Model.TotalPages)
+            {
+                <li class="page-item"><a class="page-link" asp-all-route-data="Model.RouteFor(Model.Page + 1)" rel="next">Next</a></li>
+            }
+        </ul>
+    </nav>
+}

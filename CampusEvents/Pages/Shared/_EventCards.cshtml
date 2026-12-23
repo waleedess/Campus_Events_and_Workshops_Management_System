@@ -1,0 +1,9 @@
+@model IReadOnlyList<EventCard>
+<div class="row row-cols-1 row-cols-lg-2 g-3">
+    @foreach (var card in Model)
+    {
+        <div class="col">
+            <partial name="_EventCard" model="card" />
+        </div>
+    }
+</div>

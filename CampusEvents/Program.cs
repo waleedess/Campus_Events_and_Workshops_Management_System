@@ -47,6 +47,7 @@ builder.Services.AddAuthorizationBuilder()
 
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<CampusClock>();
+builder.Services.AddScoped<EventService>();
 
 // Every page in these folders is protected, including pages added later.
 builder.Services.AddRazorPages(options =>
@@ -74,6 +75,9 @@ if (!app.Environment.IsDevelopment())
 app.UseStatusCodePagesWithReExecute("/Status/{0}");
 
 app.UseHttpsRedirection();
+
+// Dates and numbers look the same whatever language the server's Windows uses.
+app.UseRequestLocalization("en-US");
 
 app.UseRouting();
 

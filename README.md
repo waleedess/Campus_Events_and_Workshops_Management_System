@@ -78,11 +78,11 @@ CampusEvents/
     Account/      Register, log in, profile, change password
     Admin/        Administrator pages
     Dev/          Development-only database check
-    Events/       Event catalogue
+    Events/       Event catalogue and details
     Organizer/    Event management
     Shared/       Layout and partial views
     Student/      Registrations
-  Services/       Campus clock, sign-in details
+  Services/       Event queries, access rules, campus clock, date and seat texts
   wwwroot/        CSS, JavaScript, Bootstrap
   Program.cs      Services and request pipeline
 ```

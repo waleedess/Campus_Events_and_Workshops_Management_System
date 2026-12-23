@@ -6,5 +6,63 @@
 
 <div class="container py-5">
     <h1 class="h2 mb-4">Events</h1>
-    <partial name="_NoEvents" />
+
+    <form method="get" class="filters row g-3 align-items-end mb-4" role="search">
+        <div class="col-12 col-md-6 col-lg-4">
+            <label asp-for="Title" class="form-label">Title</label>
+            <input asp-for="Title" type="search" class="form-control" maxlength="120" />
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+            <label asp-for="CategoryId" class="form-label">Category</label>
+            <select asp-for="CategoryId" asp-items="Model.Categories" class="form-select">
+                <option value="">All categories</option>
+            </select>
+        </div>
+        <div class="col-6 col-lg">
+            <label asp-for="From" class="form-label">From</label>
+            <input asp-for="From" type="date" class="form-control" />
+        </div>
+        <div class="col-6 col-lg">
+            <label asp-for="To" class="form-label">To</label>
+            <input asp-for="To" type="date" class="form-control" />
+        </div>
+        <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+            <div class="form-check mb-0 me-auto">
+                <input class="form-check-input" type="checkbox" id="Open" name="Open" value="true" checked="@Model.Open" />
+                <label class="form-check-label" for="Open">Only events I can still register for</label>
+            </div>
+            @if (Model.HasFilters)
+            {
+                <a asp-page="/Events/Index">Clear filters</a>
+            }
+            <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+    </form>
+
+    @if (Model.DatesReversed)
+    {
+        <div class="alert alert-warning" role="alert">The "From" date is after the "To" date, so nothing can match.</div>
+    }
+
+    <p class="text-secondary" role="status">
+        @(Model.Results.Total == 1 ? "1 event" : $"{Model.Results.Total} events")@(Model.Results.TotalPages > 1 ? $", page {Model.Results.Page} of {Model.Results.TotalPages}" : "")
+    </p>
+
+    @if (Model.Results.Items.Count > 0)
+    {
+        <h2 class="visually-hidden">Results</h2>
+        <partial name="_EventCards" model="Model.Results.Items" />
+        <partial name="_Pagination" model="Model.Pagination" />
+    }
+    else if (Model.HasFilters)
+    {
+        <div class="ticket-empty">
+            <p class="fw-semibold mb-1">No events match these filters</p>
+            <p class="mb-0 text-secondary">Try a shorter title, another category or a wider date range.</p>
+        </div>
+    }
+    else
+    {
+        <partial name="_NoEvents" />
+    }
 </div>

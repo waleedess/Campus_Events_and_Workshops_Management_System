@@ -12,7 +12,7 @@
   --bs-link-hover-color-rgb: 14, 67, 56;
 }
 
-h1, h2, h3, .h1, .h2, .h3, .h4 {
+h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
   font-weight: 700;
   letter-spacing: -0.01em;
   text-wrap: balance;
@@ -74,6 +74,7 @@ h1, h2, h3, .h1, .h2, .h3, .h4 {
 }
 
 .form-control:focus,
+.form-select:focus,
 .form-check-input:focus {
   border-color: var(--campus-green);
   box-shadow: 0 0 0 0.2rem rgb(20 89 74 / 20%);
@@ -120,6 +121,101 @@ h1, h2, h3, .h1, .h2, .h3, .h4 {
   max-width: 48ch;
   margin: 1.25rem 0 2rem;
   font-size: 1.125rem;
+}
+
+.hero-search {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 34rem;
+}
+
+.hero-search .form-control {
+  border-color: transparent;
+}
+
+/* Event cards look like a ticket: the date is on the stub. */
+.ticket {
+  position: relative;
+  display: flex;
+  height: 100%;
+  border: 1px solid var(--campus-line);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.ticket:hover {
+  border-color: var(--campus-green);
+}
+
+.ticket-date {
+  display: flex;
+  flex: 0 0 5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border-right: 2px dashed #fff;
+  border-radius: 0.45rem 0 0 0.45rem;
+  background: var(--campus-green);
+  color: #fff;
+}
+
+.ticket-day {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.ticket-muted .ticket-date {
+  background: #5d6866;
+}
+
+.ticket-body {
+  min-width: 0;
+  padding: 1rem 1.25rem;
+}
+
+.ticket-body h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ticket:hover h3 a {
+  text-decoration: underline;
+}
+
+.ticket-seats {
+  font-weight: 600;
+}
+
+/* Catalogue */
+.filters {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--campus-line);
+}
+
+.pagination {
+  --bs-pagination-color: var(--campus-green);
+  --bs-pagination-hover-color: var(--campus-green-dark);
+  --bs-pagination-focus-color: var(--campus-green-dark);
+  --bs-pagination-active-bg: var(--campus-green);
+  --bs-pagination-active-border-color: var(--campus-green);
+}
+
+/* Event details */
+.event-text {
+  max-width: 65ch;
+  white-space: pre-line;
+}
+
+.event-panel {
+  padding: 1.5rem;
+  border: 1px solid var(--campus-line);
+  border-radius: 0.5rem;
+}
+
+.event-panel dd {
+  margin-bottom: 0.85rem;
 }
 
 /* Empty lists look like a blank ticket with a stub on the left. */
