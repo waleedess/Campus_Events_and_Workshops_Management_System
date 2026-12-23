@@ -12,17 +12,35 @@ Built with ASP.NET Core Razor Pages, Entity Framework Core and SQL Server.
 
 ## Database setup
 
-The connection string is `DefaultConnection` in `CampusEvents/appsettings.json`. It points to LocalDB, so nothing needs changing if you use that.
+Run the commands below in the folder that contains `CampusEvents.slnx`. The Package Manager Console in Visual Studio already starts there.
 
-For another server, set your own connection string outside the source code. Run one of these in the `CampusEvents/CampusEvents` folder:
+**1. Connection string.** `DefaultConnection` in `CampusEvents/appsettings.json` must name your SQL Server. For a server that needs a login, keep the password out of the source code:
 
 ```
-# SQL Server Express
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=localhost\SQLEXPRESS;Database=CampusEvents;Trusted_Connection=True;TrustServerCertificate=True"
-
-# SQL Server with a login, for example in Docker
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=localhost,1433;Database=CampusEvents;User Id=sa;Password=<your password>;TrustServerCertificate=True"
+dotnet user-secrets set 'ConnectionStrings:DefaultConnection' 'Server=localhost,1433;Database=CampusEvents;User Id=sa;Password=<your password>;TrustServerCertificate=True' --project CampusEvents
 ```
+
+**2. Password for the seeded accounts.** Choose at least 6 characters with an uppercase letter, a lowercase letter, a digit and a symbol:
+
+```
+dotnet user-secrets set 'Seed:Password' '<your password>' --project CampusEvents
+```
+
+In the Windows Command Prompt, use double quotes instead of single quotes.
+
+**3. Create the database.** There is no separate step. In Development, the app applies the migrations and adds the sample data when it starts.
+
+To start again with fresh sample data, run `Drop-Database` in the Package Manager Console, then start the app.
+
+### Seeded accounts
+
+All of them use the password from step 2.
+
+| Role | Email |
+|---|---|
+| Administrator | `admin@campus.example` |
+| Organizer | `organizer1@campus.example` to `organizer3@campus.example` |
+| Student | `student1@campus.example` to `student12@campus.example` |
 
 ## Run
 
@@ -36,7 +54,7 @@ dotnet run --project CampusEvents --launch-profile https
 
 Then open https://localhost:7154. The first time, run `dotnet dev-certs https --trust` if the browser warns about the certificate.
 
-To confirm that the app reaches SQL Server, open **Database check** in the footer. The link and page work only in the Development environment.
+To see the applied migrations and the number of rows in each table, open **Database check** in the footer. The link and page work only in the Development environment.
 
 ## Folder structure
 
@@ -44,11 +62,15 @@ To confirm that the app reaches SQL Server, open **Database check** in the foote
 CampusEvents.slnx
 README.md
 CampusEvents/
-  Data/           Database context
+  Data/           Database context, seed data
+    Configurations/ Column lengths, constraints and relationships
+    Migrations/   Database changes, in order
+  Models/         Entities, enums and role names
   Pages/          Razor Pages
     Dev/          Development-only database check
     Events/       Event catalogue
     Shared/       Layout and partial views
+  Services/       Campus clock
   wwwroot/        CSS, JavaScript, Bootstrap
   Program.cs      Services and request pipeline
 ```
