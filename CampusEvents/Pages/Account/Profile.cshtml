@@ -1,0 +1,42 @@
+@page
+@model CampusEvents.Pages.Account.ProfileModel
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<div class="container py-5">
+    <div class="form-narrow">
+        <h1 class="h2 mb-4">Profile</h1>
+
+        <partial name="_StatusMessage" model="Model.StatusMessage" />
+
+        <dl class="row mb-4">
+            <dt class="col-3">Email</dt>
+            <dd class="col-9 text-break">@Model.Email</dd>
+            <dt class="col-3">Role</dt>
+            <dd class="col-9 mb-0">@Model.Role</dd>
+        </dl>
+
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Input.FullName" class="form-label"></label>
+                <input asp-for="Input.FullName" class="form-control" autocomplete="name" />
+                <span asp-validation-for="Input.FullName" class="text-danger small"></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="Input.PhoneNumber" class="form-label"></label>
+                <input asp-for="Input.PhoneNumber" class="form-control" autocomplete="tel" />
+                <span asp-validation-for="Input.PhoneNumber" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save changes</button>
+            <a class="btn btn-link" asp-page="/Account/ChangePassword">Change password</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

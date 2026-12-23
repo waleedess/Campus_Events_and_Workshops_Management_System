@@ -20,7 +20,7 @@ Run the commands below in the folder that contains `CampusEvents.slnx`. The Pack
 dotnet user-secrets set 'ConnectionStrings:DefaultConnection' 'Server=localhost,1433;Database=CampusEvents;User Id=sa;Password=<your password>;TrustServerCertificate=True' --project CampusEvents
 ```
 
-**2. Password for the seeded accounts.** Choose at least 6 characters with an uppercase letter, a lowercase letter, a digit and a symbol:
+**2. Password for the seeded accounts.** Choose at least 8 characters with an uppercase letter, a lowercase letter, a digit and a symbol:
 
 ```
 dotnet user-secrets set 'Seed:Password' '<your password>' --project CampusEvents
@@ -41,6 +41,14 @@ All of them use the password from step 2.
 | Administrator | `admin@campus.example` |
 | Organizer | `organizer1@campus.example` to `organizer3@campus.example` |
 | Student | `student1@campus.example` to `student12@campus.example` |
+
+Anyone who creates an account becomes a Student.
+
+| Folder | Who can open it |
+|---|---|
+| `/Student` | Students |
+| `/Organizer` | Organizers and administrators |
+| `/Admin` | Administrators |
 
 ## Run
 
@@ -65,12 +73,16 @@ CampusEvents/
   Data/           Database context, seed data
     Configurations/ Column lengths, constraints and relationships
     Migrations/   Database changes, in order
-  Models/         Entities, enums and role names
+  Models/         Entities, enums, role and policy names
   Pages/          Razor Pages
+    Account/      Register, log in, profile, change password
+    Admin/        Administrator pages
     Dev/          Development-only database check
     Events/       Event catalogue
+    Organizer/    Event management
     Shared/       Layout and partial views
-  Services/       Campus clock
+    Student/      Registrations
+  Services/       Campus clock, sign-in details
   wwwroot/        CSS, JavaScript, Bootstrap
   Program.cs      Services and request pipeline
 ```

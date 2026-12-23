@@ -59,6 +59,50 @@ h1, h2, h3, .h1, .h2, .h3, .h4 {
   font-weight: 600;
 }
 
+.btn-link {
+  --bs-btn-color: var(--campus-green);
+  --bs-btn-hover-color: var(--campus-green-dark);
+}
+
+/* Forms */
+.form-narrow {
+  max-width: 27rem;
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+.form-control:focus,
+.form-check-input:focus {
+  border-color: var(--campus-green);
+  box-shadow: 0 0 0 0.2rem rgb(20 89 74 / 20%);
+}
+
+.form-check-input:checked {
+  border-color: var(--campus-green);
+  background-color: var(--campus-green);
+}
+
+.input-validation-error {
+  border-color: var(--bs-danger);
+}
+
+/* An empty error box takes no space until there is an error. */
+.validation-summary-valid {
+  display: none;
+}
+
+.validation-summary-errors ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dropdown-menu {
+  --bs-dropdown-link-active-bg: var(--campus-green);
+}
+
 /* Home page */
 .hero {
   padding: clamp(2.5rem, 6vw, 4rem) 0;

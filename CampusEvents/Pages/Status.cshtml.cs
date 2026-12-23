@@ -20,7 +20,7 @@ public class StatusModel : PageModel
     public string Message => Code switch
     {
         404 => "The page may have moved, or the address may be mistyped.",
-        403 => "Sign in with an account that has the right role.",
+        403 => "Your account does not have the role this page needs.",
         _ => "Go back and try again."
     };
 }

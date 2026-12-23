@@ -12,22 +12,51 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 
-// User and role storage. Phase 3 adds sign-in and the account pages.
-builder.Services.AddIdentityCore<ApplicationUser>(options =>
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     {
         options.User.RequireUniqueEmail = true;
+        options.Password.RequiredLength = 8;
 
-        // The account pages in phase 3 use this key length. Setting it now
-        // avoids an extra migration later.
+        // Five wrong passwords lock the account for five minutes.
+        options.Lockout.MaxFailedAccessAttempts = 5;
+        options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+
+        // Part of the database design: changing it needs a new migration.
         options.Stores.MaxLengthForKeys = 128;
     })
-    .AddRoles<IdentityRole>()
-    .AddEntityFrameworkStores<ApplicationDbContext>();
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddClaimsPrincipalFactory<ApplicationUserClaimsFactory>();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+
+    // Answer "403 Forbidden" at the address the user asked for, instead of
+    // redirecting. Pages/Status.cshtml then shows the message.
+    options.Events.OnRedirectToAccessDenied = context =>
+    {
+        context.Response.StatusCode = StatusCodes.Status403Forbidden;
+        return Task.CompletedTask;
+    };
+});
+
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy(Policies.StudentOnly, policy => policy.RequireRole(Roles.Student))
+    .AddPolicy(Policies.ManageEvents, policy => policy.RequireRole(Roles.Organizer, Roles.Administrator))
+    .AddPolicy(Policies.AdministratorOnly, policy => policy.RequireRole(Roles.Administrator));
 
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<CampusClock>();
 
-builder.Services.AddRazorPages();
+// Every page in these folders is protected, including pages added later.
+builder.Services.AddRazorPages(options =>
+{
+    options.Conventions.AuthorizeFolder("/Student", Policies.StudentOnly);
+    options.Conventions.AuthorizeFolder("/Organizer", Policies.ManageEvents);
+    options.Conventions.AuthorizeFolder("/Admin", Policies.AdministratorOnly);
+    options.Conventions.AuthorizePage("/Account/Profile");
+    options.Conventions.AuthorizePage("/Account/ChangePassword");
+});
 
 var app = builder.Build();
 
@@ -48,6 +77,7 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();

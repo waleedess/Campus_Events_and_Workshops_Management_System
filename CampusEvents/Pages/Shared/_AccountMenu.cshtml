@@ -1,0 +1,25 @@
+@using CampusEvents.Services
+@* Right side of the navigation: account links, depending on who is signed in. *@
+<ul class="navbar-nav">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <li class="nav-item dropdown">
+            <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                @User.FindFirst(ApplicationUserClaimsFactory.FullNameClaim)?.Value
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" asp-page="/Account/Profile">Profile</a></li>
+                <li>
+                    <form method="post" asp-page="/Account/Logout">
+                        <button type="submit" class="dropdown-item">Log out</button>
+                    </form>
+                </li>
+            </ul>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item"><a class="nav-link" asp-page="/Account/Login">Log in</a></li>
+        <li class="nav-item"><a class="nav-link" asp-page="/Account/Register">Create account</a></li>
+    }
+</ul>

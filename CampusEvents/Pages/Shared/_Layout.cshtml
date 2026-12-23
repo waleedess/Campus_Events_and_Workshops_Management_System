@@ -1,9 +1,26 @@
 @inject IWebHostEnvironment Environment
 @{
     var title = ViewData["Title"] as string;
-    var path = Context.Request.Path;
-    var onHome = path == "/" || path.StartsWithSegments("/Index");
-    var onEvents = path.StartsWithSegments("/Events");
+
+    // The hidden links are only for convenience. Program.cs decides who may open a page.
+    var links = new List<(string Text, string Page, string Section)>
+    {
+        ("Home", "/Index", "/Index"),
+        ("Events", "/Events/Index", "/Events/")
+    };
+    if (User.IsInRole(Roles.Student))
+    {
+        links.Add(("My registrations", "/Student/MyRegistrations", "/Student/"));
+    }
+    if (User.IsInRole(Roles.Organizer) || User.IsInRole(Roles.Administrator))
+    {
+        links.Add(("Manage events", "/Organizer/Events/Index", "/Organizer/"));
+    }
+    if (User.IsInRole(Roles.Administrator))
+    {
+        links.Add(("Users", "/Admin/Users/Index", "/Admin/Users/"));
+    }
+    var currentPage = ViewContext.RouteData.Values["page"] as string ?? "";
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -18,23 +35,24 @@
 <body class="d-flex flex-column min-vh-100">
     <a class="visually-hidden-focusable p-2" href="#content">Skip to content</a>
     <header>
-        <nav class="navbar navbar-expand-sm site-nav" aria-label="Main">
+        <nav class="navbar navbar-expand-md site-nav" aria-label="Main">
             <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">Campus Events</a>
+                <a class="navbar-brand" asp-page="/Index">Campus Events</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu"
                         aria-controls="site-menu" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="site-menu">
                     <ul class="navbar-nav me-auto">
-                        <li class="nav-item">
-                            <a class="nav-link @(onHome ? "active" : "")" aria-current="@(onHome ? "page" : null)" asp-area="" asp-page="/Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @(onEvents ? "active" : "")" aria-current="@(onEvents ? "page" : null)" asp-area="" asp-page="/Events/Index">Events</a>
-                        </li>
+                        @foreach (var (label, target, section) in links)
+                        {
+                            var active = currentPage.StartsWith(section);
+                            <li class="nav-item">
+                                <a class="nav-link @(active ? "active" : "")" aria-current="@(active ? "page" : null)" asp-page="@target">@label</a>
+                            </li>
+                        }
                     </ul>
-                    @* Phase 3: log in, register and account links go here. *@
+                    <partial name="_AccountMenu" />
                 </div>
             </div>
         </nav>
@@ -49,7 +67,7 @@
             <span>&copy; @DateTime.Now.Year Campus Events</span>
             @if (Environment.IsDevelopment())
             {
-                <a asp-area="" asp-page="/Dev/Database">Database check</a>
+                <a asp-page="/Dev/Database">Database check</a>
             }
         </div>
     </footer>
