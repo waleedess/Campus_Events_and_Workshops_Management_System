@@ -51,6 +51,7 @@ public class DatabaseFixture : IAsyncLifetime
         collection.AddScoped<AttendanceService>();
         collection.AddScoped<UserAdminService>();
         collection.AddScoped<CategoryService>();
+        collection.AddScoped<ReportService>();
         services = collection.BuildServiceProvider();
 
         await UseDatabaseAsync(async db =>
@@ -180,6 +181,11 @@ public class DatabaseFixture : IAsyncLifetime
         {
             db.EventRegistrations.Add(registration);
             await db.SaveChangesAsync();
+            if (status == RegistrationStatus.Confirmed)
+            {
+                await db.Events.Where(e => e.Id == eventId).ExecuteUpdateAsync(set =>
+                    set.SetProperty(e => e.ConfirmedCount, e => e.ConfirmedCount + 1));
+            }
         });
         return registration.Id;
     }

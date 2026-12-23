@@ -11,7 +11,7 @@ Built with ASP.NET Core Razor Pages on .NET 10, Entity Framework Core, ASP.NET C
 | Visitor | Browse, search and filter published events, and open their details |
 | Student | Register for events, cancel until the deadline, see current and past registrations, edit a profile |
 | Organizer | Create, edit, publish, unpublish and cancel their own events, see participants, record attendance |
-| Administrator | Manage every event, change roles, lock accounts, manage categories |
+| Administrator | Manage every event, change roles, lock accounts, manage categories, view reports |
 
 Anyone who creates an account becomes a Student. An administrator can change the role under **Users**. The person then has to log in again; open sessions end within a minute.
 
@@ -107,6 +107,7 @@ SQL Server itself enforces the key rules, so a mistake in a page cannot break th
 | Only the owner or an administrator edits an event | `EventAccess.ManageableBy`, the first step of every query in `EventManagementService` |
 | Attendance only for registered participants | `AttendanceService.SaveAsync` |
 | Role-based access, also when an address is typed by hand | Folder policies in `Program.cs` |
+| System-wide reports | `ReportService` and `Pages/Admin/Reports.cshtml` |
 | Search, filters and pagination | `EventService.SearchAsync` |
 | Server-side validation | `EventInput`, `CategoryInput`, and the `InputModel` classes in `Pages/Account` |
 | Forms cannot change hidden fields such as the owner or status | Forms bind to input classes, never to entities |
@@ -135,7 +136,7 @@ CampusEvents/
   Models/         Entities, form input, enums, role and policy names
   Pages/          Razor Pages
     Account/      Register, log in, profile, change password
-    Admin/        Users, roles and categories
+    Admin/        Users, roles, categories and reports
     Dev/          Development-only database check
     Events/       Event catalogue and details
     Organizer/    Create, edit, publish and cancel events, record attendance
@@ -144,5 +145,5 @@ CampusEvents/
   Services/       Business rules and queries, campus clock, date and seat texts
   wwwroot/        CSS, JavaScript, Bootstrap
   Program.cs      Services, access rules and request pipeline
-CampusEvents.Tests/  Registration, attendance and administration tests
+CampusEvents.Tests/  Registration, attendance, administration and report tests
 ```

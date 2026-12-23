@@ -1,0 +1,128 @@
+@page
+@model CampusEvents.Pages.Admin.ReportsModel
+@{
+    ViewData["Title"] = "Reports";
+    var summary = Model.Summary;
+}
+
+<div class="container py-5">
+    <h1 class="h2 mb-4">Reports</h1>
+
+    <dl class="figures">
+        <div>
+            <dt>Events</dt>
+            <dd class="figure">@summary.TotalEvents.ToString("N0")</dd>
+            <dd>@summary.UpcomingEvents upcoming, @summary.FinishedEvents finished, @summary.CancelledEvents cancelled, @summary.DraftEvents in draft</dd>
+        </div>
+        <div>
+            <dt>Registrations</dt>
+            <dd class="figure">@summary.Registrations.ToString("N0")</dd>
+            <dd>Confirmed. Students cancelled another @summary.CancelledRegistrations.ToString("N0").</dd>
+        </div>
+        <div>
+            <dt>Seats left</dt>
+            <dd class="figure">@summary.SeatsLeft.ToString("N0")</dd>
+            <dd>Of @summary.OpenSeats.ToString("N0") seats in @(summary.OpenEvents == 1 ? "1 event" : $"{summary.OpenEvents} events") open for registration</dd>
+        </div>
+        <div>
+            <dt>Attendance</dt>
+            <dd class="figure">@(summary.AttendanceRate is int rate ? $"{rate}%" : "None yet")</dd>
+            <dd>@summary.Attended.ToString("N0") attended, @summary.Absent.ToString("N0") absent</dd>
+        </div>
+    </dl>
+    <p class="small text-secondary mb-5">Registrations, seats and attendance leave out cancelled events and drafts.</p>
+
+    <h2 class="h4 mb-3">By category</h2>
+    @if (Model.Categories.Count == 0)
+    {
+        <p class="text-secondary">There are no categories yet.</p>
+    }
+    else
+    {
+        <div class="table-responsive mb-5">
+            <table class="table align-middle report-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Category</th>
+                        <th scope="col" class="text-end">Upcoming</th>
+                        <th scope="col" class="text-end">Finished</th>
+                        <th scope="col" class="text-end">Registrations</th>
+                        <th scope="col" class="meter-cell">Seats taken in upcoming events</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.Categories)
+                    {
+                        <tr>
+                            <th scope="row">@row.Name</th>
+                            <td class="text-end">@row.UpcomingEvents</td>
+                            <td class="text-end">@row.FinishedEvents</td>
+                            <td class="text-end">@row.Registrations</td>
+                            <td class="meter-cell">
+                                @if (row.UpcomingSeats > 0)
+                                {
+                                    <partial name="_Meter" model="ReportService.Percent(row.UpcomingSeatsTaken, row.UpcomingSeats)" />
+                                    <span>@row.UpcomingSeatsTaken of @row.UpcomingSeats</span>
+                                }
+                                else
+                                {
+                                    <span class="text-secondary">No upcoming events</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <h2 class="h4 mb-3">Attendance by event</h2>
+    @if (Model.Attendance.Items.Count == 0)
+    {
+        <p class="text-secondary mb-0">Events appear here once they start.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle report-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Event</th>
+                        <th scope="col">Date</th>
+                        <th scope="col" class="text-end">Registered</th>
+                        <th scope="col" class="text-end">Attended</th>
+                        <th scope="col" class="text-end">Absent</th>
+                        <th scope="col" class="text-end">Not marked</th>
+                        <th scope="col" class="meter-cell">Attendance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.Attendance.Items)
+                    {
+                        <tr>
+                            <th scope="row"><a asp-page="/Organizer/Attendance" asp-route-id="@row.EventId">@row.Title</a></th>
+                            <td class="text-nowrap">@row.StartDate.ToString("d MMM yyyy")</td>
+                            <td class="text-end">@row.Registered</td>
+                            <td class="text-end">@row.Attended</td>
+                            <td class="text-end">@row.Absent</td>
+                            <td class="text-end">@row.NotMarked</td>
+                            <td class="meter-cell">
+                                @if (row.AttendanceRate is int percent)
+                                {
+                                    <partial name="_Meter" model="percent" />
+                                    <span>@percent%</span>
+                                }
+                                else
+                                {
+                                    <span class="text-secondary">@(row.Registered == 0 ? "Nobody registered" : "Not recorded yet")</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="small text-secondary mb-0">Attendance is the share of marked students who attended.</p>
+        <partial name="_Pagination" model="Model.Pagination" />
+    }
+</div>

@@ -57,6 +57,7 @@ builder.Services.AddScoped<RegistrationService>();
 builder.Services.AddScoped<AttendanceService>();
 builder.Services.AddScoped<UserAdminService>();
 builder.Services.AddScoped<CategoryService>();
+builder.Services.AddScoped<ReportService>();
 
 // Every page in these folders is protected, including pages added later.
 builder.Services.AddRazorPages(options =>
