@@ -1,0 +1,103 @@
+@page "{id:int}"
+@model CampusEvents.Pages.Organizer.AttendanceModel
+@{
+    ViewData["Title"] = $"Participants of {Model.Event.Title}";
+}
+
+<div class="container py-5">
+    <p class="mb-3"><a asp-page="/Organizer/Events/Index">Manage events</a></p>
+    <h1 class="h2 mb-2">@Model.Event.Title</h1>
+    <p class="mb-4">
+        <partial name="_StatusBadge" model="Model.Event" />
+        <span class="ms-2">@EventText.DayAndTime(Model.Event.StartDate)</span>
+    </p>
+
+    <partial name="_StatusMessage" model="Model.StatusMessage" />
+    <partial name="_ErrorMessage" model="Model.ErrorMessage" />
+
+    @if (Model.Participants.Total == 0)
+    {
+        <div class="ticket-empty">
+            <p class="fw-semibold mb-1">Nobody is registered</p>
+            <p class="mb-0 text-secondary">Students appear here as soon as they register.</p>
+        </div>
+    }
+    else
+    {
+        <h2 class="h4">@(Model.Participants.Total == 1 ? "1 participant" : $"{Model.Participants.Total} participants")</h2>
+        @if (Model.CanRecord)
+        {
+            <p class="text-secondary" role="status">@Model.Summary.Attended attended, @Model.Summary.Absent absent, @Model.Summary.NotRecorded not marked yet</p>
+        }
+        else if (Model.Event.Status == EventStatus.Published)
+        {
+            <p class="text-secondary">You can record attendance once the event starts.</p>
+        }
+
+        <form method="post">
+            <input type="hidden" name="p" value="@Model.Participants.Page" />
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col">Student</th>
+                            @if (Model.CanRecord)
+                            {
+                                <th scope="col">Attendance</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var student in Model.Participants.Items)
+                        {
+                            var id = student.RegistrationId;
+                            <tr>
+                                <td class="text-break">
+                                    @student.FullName<br />
+                                    <a class="small" href="mailto:@student.Email">@student.Email</a>
+                                </td>
+                                @if (Model.CanRecord)
+                                {
+                                    <td>
+                                        <div class="btn-group" role="radiogroup" aria-label="Attendance of @student.FullName">
+                                            <input type="radio" class="btn-check" name="Marks[@id]" id="attended-@id" value="Attended"
+                                                   checked="@(student.Attendance == AttendanceStatus.Attended)" />
+                                            <label class="btn btn-sm btn-outline-primary" for="attended-@id">Attended</label>
+                                            <input type="radio" class="btn-check" name="Marks[@id]" id="absent-@id" value="Absent"
+                                                   checked="@(student.Attendance == AttendanceStatus.Absent)" />
+                                            <label class="btn btn-sm btn-outline-danger" for="absent-@id">Absent</label>
+                                        </div>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            @if (Model.CanRecord)
+            {
+                <button type="submit" class="btn btn-primary">Save attendance</button>
+                <button type="button" class="btn btn-link" id="mark-rest">Mark the rest as attended</button>
+                @if (Model.Participants.TotalPages > 1)
+                {
+                    <p class="small text-secondary mt-2 mb-0">Saves the students on this page. Save before you open another page.</p>
+                }
+            }
+        </form>
+        <partial name="_Pagination" model="Model.Pagination" />
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // Fills in only the students who are not marked yet. Nothing is stored until saving.
+        document.getElementById("mark-rest")?.addEventListener("click", () => {
+            document.querySelectorAll("[role=radiogroup]").forEach(group => {
+                if (!group.querySelector("input:checked")) {
+                    group.querySelector("input[value=Attended]").checked = true;
+                }
+            });
+        });
+    </script>
+}

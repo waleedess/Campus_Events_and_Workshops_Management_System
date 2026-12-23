@@ -68,7 +68,12 @@
                             <td class="text-nowrap">@EventText.DayAndTime(item.StartDate)</td>
                             <td><partial name="_StatusBadge" model="item" /></td>
                             <td class="text-nowrap">@item.ConfirmedCount of @item.Capacity</td>
-                            <td class="text-end">
+                            <td class="text-end text-nowrap">
+                                @if (item.Status != EventStatus.Draft)
+                                {
+                                    <a class="btn btn-sm btn-outline-primary" asp-page="/Organizer/Attendance" asp-route-id="@item.Id"
+                                       aria-label="Participants of @item.Title">Participants</a>
+                                }
                                 @if (item.CanEdit(Model.Now))
                                 {
                                     <a class="btn btn-sm btn-outline-primary" asp-page="Edit" asp-route-id="@item.Id"

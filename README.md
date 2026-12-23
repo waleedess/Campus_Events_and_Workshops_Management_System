@@ -91,11 +91,11 @@ CampusEvents/
     Admin/        Administrator pages
     Dev/          Development-only database check
     Events/       Event catalogue and details
-    Organizer/    Create, edit, publish and cancel events
+    Organizer/    Create, edit, publish and cancel events, record attendance
     Shared/       Layout and partial views
     Student/      Current and past registrations
-  Services/       Event queries and changes, registration, access rules, campus clock, date and seat texts
+  Services/       Event queries and changes, registration, attendance, access rules, campus clock, date and seat texts
   wwwroot/        CSS, JavaScript, Bootstrap
   Program.cs      Services and request pipeline
-CampusEvents.Tests/  Registration tests on a real SQL Server
+CampusEvents.Tests/  Registration and attendance tests on a real SQL Server
 ```

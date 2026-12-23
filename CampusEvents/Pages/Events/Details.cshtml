@@ -93,9 +93,13 @@
                     <p class="mb-0 text-secondary">Only student accounts can register.</p>
                 }
 
+                @if (Model.CanManage && Model.State != RegistrationState.Draft)
+                {
+                    <a class="btn btn-outline-primary w-100 mt-3" asp-page="/Organizer/Attendance" asp-route-id="@item.Id">Participants</a>
+                }
                 @if (Model.CanEdit)
                 {
-                    <a class="btn btn-outline-primary w-100 mt-3" asp-page="/Organizer/Events/Edit" asp-route-id="@item.Id">Edit event</a>
+                    <a class="btn btn-outline-primary w-100 mt-2" asp-page="/Organizer/Events/Edit" asp-route-id="@item.Id">Edit event</a>
                 }
             </div>
         </div>

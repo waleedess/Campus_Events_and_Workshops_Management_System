@@ -10,6 +10,7 @@ public class DetailsModel(EventService events, RegistrationService registrations
 {
     public EventDetails Event { get; private set; } = null!;
     public RegistrationState State { get; private set; }
+    public bool CanManage { get; private set; }
     public bool CanEdit { get; private set; }
     public bool IsRegistered { get; private set; }
 
@@ -33,7 +34,8 @@ public class DetailsModel(EventService events, RegistrationService registrations
 
         Event = details;
         State = details.GetState(clock.Now);
-        CanEdit = EventAccess.CanManage(User, details.OrganizerId)
+        CanManage = EventAccess.CanManage(User, details.OrganizerId);
+        CanEdit = CanManage
             && State is not (RegistrationState.Cancelled or RegistrationState.Finished);
         IsRegistered = User.IsInRole(Roles.Student)
             && await registrations.IsRegisteredAsync(id, User.FindFirstValue(ClaimTypes.NameIdentifier)!);

@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using CampusEvents.Data;
 using CampusEvents.Models;
 using CampusEvents.Services;
@@ -14,6 +15,9 @@ namespace CampusEvents.Tests;
 // own database is never touched.
 public class DatabaseFixture : IAsyncLifetime
 {
+    // Test classes in this collection share one database and run one after another.
+    public const string Collection = "Database";
+
     private ServiceProvider services = null!;
     private int categoryId;
     private string organizerId = "";
@@ -39,6 +43,7 @@ public class DatabaseFixture : IAsyncLifetime
         collection.AddSingleton(TimeProvider.System);
         collection.AddSingleton<CampusClock>();
         collection.AddScoped<RegistrationService>();
+        collection.AddScoped<AttendanceService>();
         services = collection.BuildServiceProvider();
 
         await UseDatabaseAsync(async db =>
@@ -81,6 +86,20 @@ public class DatabaseFixture : IAsyncLifetime
         return await scope.ServiceProvider.GetRequiredService<RegistrationService>().CancelAsync(eventId, studentId);
     }
 
+    public async Task<AttendanceResult> SaveAttendanceAsync(
+        int eventId, ClaimsPrincipal user, params (int RegistrationId, AttendanceStatus Status)[] marks)
+    {
+        await using var scope = services.CreateAsyncScope();
+        return await scope.ServiceProvider.GetRequiredService<AttendanceService>()
+            .SaveAsync(eventId, marks.ToDictionary(m => m.RegistrationId, m => m.Status), user);
+    }
+
+    // The organizer of every event these tests create.
+    public ClaimsPrincipal Organizer => SignedIn(organizerId, Roles.Organizer);
+
+    public static ClaimsPrincipal SignedIn(string userId, string role) => new(new ClaimsIdentity(
+        [new Claim(ClaimTypes.NameIdentifier, userId), new Claim(ClaimTypes.Role, role)], "Test"));
+
     public async Task<List<string>> AddStudentsAsync(int count)
     {
         var students = Enumerable.Range(0, count).Select(_ =>
@@ -105,7 +124,8 @@ public class DatabaseFixture : IAsyncLifetime
     }
 
     public async Task<int> AddEventAsync(
-        int capacity, EventStatus status = EventStatus.Published, int deadlineInHours = 24)
+        int capacity, EventStatus status = EventStatus.Published, int deadlineInHours = 24,
+        int startInHours = 72)
     {
         var item = new Event
         {
@@ -114,8 +134,8 @@ public class DatabaseFixture : IAsyncLifetime
             Venue = "Test",
             CategoryId = categoryId,
             OrganizerId = organizerId,
-            StartDate = Now.AddDays(3),
-            EndDate = Now.AddDays(3).AddHours(2),
+            StartDate = Now.AddHours(startInHours),
+            EndDate = Now.AddHours(startInHours + 2),
             RegistrationDeadline = Now.AddHours(deadlineInHours),
             Capacity = capacity,
             Status = status
@@ -126,6 +146,35 @@ public class DatabaseFixture : IAsyncLifetime
             await db.SaveChangesAsync();
         });
         return item.Id;
+    }
+
+    // Adds a registration directly, for events that no longer accept them.
+    public async Task<int> AddRegistrationAsync(
+        int eventId, RegistrationStatus status = RegistrationStatus.Confirmed)
+    {
+        var registration = new EventRegistration
+        {
+            EventId = eventId,
+            StudentId = (await AddStudentsAsync(1))[0],
+            RegistrationDate = Now.AddDays(-7),
+            Status = status
+        };
+        await UseDatabaseAsync(async db =>
+        {
+            db.EventRegistrations.Add(registration);
+            await db.SaveChangesAsync();
+        });
+        return registration.Id;
+    }
+
+    public async Task<List<AttendanceStatus>> GetAttendanceAsync(int registrationId)
+    {
+        List<AttendanceStatus> result = [];
+        await UseDatabaseAsync(async db => result = await db.Attendances
+            .Where(a => a.EventRegistrationId == registrationId)
+            .Select(a => a.AttendanceStatus)
+            .ToListAsync());
+        return result;
     }
 
     // The stored seat count, the number of confirmed rows, and the number of all rows.
@@ -143,3 +192,6 @@ public class DatabaseFixture : IAsyncLifetime
         return result;
     }
 }
+
+[CollectionDefinition(DatabaseFixture.Collection)]
+public class DatabaseCollection : ICollectionFixture<DatabaseFixture>;

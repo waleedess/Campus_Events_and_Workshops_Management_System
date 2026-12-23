@@ -4,7 +4,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CampusEvents.Tests;
 
-public class RegistrationTests(DatabaseFixture database) : IClassFixture<DatabaseFixture>
+[Collection(DatabaseFixture.Collection)]
+public class RegistrationTests(DatabaseFixture database)
 {
     [Fact]
     public async Task Twenty_students_and_one_seat_gives_exactly_one_registration()
